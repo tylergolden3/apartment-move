@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moving Sale</title>
-<meta name="claude:search" content="A bilingual moving sale catalogue of second-hand furniture, appliances, lighting, kitchenware and decor, with English and Hebrew shown together on one page, for pick-up in central Tel Aviv. Visitors filter by category and availability, switch between a detailed card view and a compact photo gallery with a swipeable item-by-item viewer, tick the pieces they like and send one WhatsApp message asking if they are still available. Calm editorial look with a floating sale banner, product cards with photos and prices, and a selection bar that slides up from the bottom. Also an apartment sale list or furniture for sale page.">
+<meta name="claude:search" content="A bilingual moving sale catalogue of second-hand furniture, appliances, lighting, kitchenware and decor, with English and Hebrew shown together on one page, for pick-up in central Tel Aviv. Visitors filter by category and availability, switch between three views (detailed cards, a compact photo gallery with an item-by-item viewer, and a sideways swipeable carousel), tick the pieces they like and send one WhatsApp message asking if they are still available. Calm editorial look with a floating sale banner, product cards with photos and prices, and a selection bar that slides up from the bottom. Also an apartment sale list or furniture for sale page.">
 <meta name="description" content="Moving sale. Pick-up in central Tel Aviv, cash or BIT only.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,13 +145,23 @@ button{font-family:inherit}
 .empty{grid-column:1/-1;margin:0;padding:40px 0;color:var(--muted);font-size:17px}
 
 /* view toggle */
-.field.view{margin-inline-start:auto}
+.field.view{margin-inline-start:auto;flex-basis:440px}
 .seg{display:flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:10px}
-.seg button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:37px;padding:0 12px;border:0;border-radius:7px;background:none;color:var(--muted);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background .3s ease,color .3s ease}
+.seg button{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:37px;padding:0 12px;border:0;border-radius:7px;background:none;color:var(--muted);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background .3s ease,color .3s ease}
 .seg button:hover{color:var(--head)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-.galhint{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;margin:-12px 0 18px;font-size:13.5px;color:var(--muted)}
-.galhint[hidden]{display:none}
+.seg .sl{display:flex;align-items:baseline;gap:5px}
+.viewbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;margin:-12px 0 14px}
+.viewbar[hidden],.carnav[hidden]{display:none}
+.galhint{flex:1 1 280px;display:flex;flex-direction:column;margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.galhint [lang="he"]{text-align:left}
+.carnav{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.carnav .vpos{min-width:86px;text-align:center}
+
+/* carousel view: one row of full cards that scrolls sideways */
+.grid.car{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:20px;overscroll-behavior-x:contain;margin:0 -20px;padding:8px 20px 34px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.car .card{flex:0 0 min(82vw,330px);scroll-snap-align:start}
+.car .empty{flex:1}
 
 /* gallery view: compact tiles, tap one to open the item viewer */
 .open{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
@@ -257,6 +267,10 @@ body.viewing .bar{z-index:21}
   .mega{font-size:16px}
   .field{flex:1 1 100%}
   .field.view{margin-inline-start:0}
+  .seg button{gap:7px;padding:5px 6px;min-height:46px;font-size:13px}
+  .seg .sl{flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}
+  .seg .dot{display:none}
+  .seg .sl [lang="he"]{font-weight:400;font-size:12.5px}
   .grid.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .foot{margin-top:44px}
   .askrow{padding:18px 20px}
@@ -344,16 +358,27 @@ body.viewing .bar{z-index:21}
       <div class="seg" role="group" aria-labelledby="view-label">
         <button type="button" data-view="details" aria-pressed="true">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="6" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="6" rx="1.2"/><path d="M14 6h6.5M14 9h4M14 15h6.5M14 18h4"/></svg>
-          <span>Details · <span lang="he" dir="rtl">פירוט</span></span>
+          <span class="sl"><span>Details</span><span class="dot" aria-hidden="true">·</span><span lang="he" dir="rtl">פירוט</span></span>
         </button>
         <button type="button" data-view="gallery" aria-pressed="false">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg>
-          <span>Gallery · <span lang="he" dir="rtl">גלריה</span></span>
+          <span class="sl"><span>Gallery</span><span class="dot" aria-hidden="true">·</span><span lang="he" dir="rtl">גלריה</span></span>
+        </button>
+        <button type="button" data-view="carousel" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4.5" width="10" height="15" rx="1.6"/><path d="M3.2 7.5v9M20.8 7.5v9"/></svg>
+          <span class="sl"><span>Carousel</span><span class="dot" aria-hidden="true">·</span><span lang="he" dir="rtl">קרוסלה</span></span>
         </button>
       </div>
     </div>
   </div>
-  <p class="galhint" id="galhint" hidden><span>Open any piece to see it up close, then swipe or use the arrows for the next one.</span> <span lang="he" dir="rtl">פתחו פריט כדי לראות אותו מקרוב, ואז החליקו או השתמשו בחיצים לפריט הבא.</span></p>
+  <div class="viewbar" id="viewbar" hidden>
+    <p class="galhint" id="galhint"></p>
+    <div class="carnav" id="carnav" hidden>
+      <button type="button" class="vbtn" id="carprev" aria-label="Previous pieces">‹</button>
+      <p class="caps vpos" id="carpos" aria-live="polite"></p>
+      <button type="button" class="vbtn" id="carnext" aria-label="Next pieces">›</button>
+    </div>
+  </div>
   <ul class="grid" id="grid"></ul>
 
   <footer class="foot">
@@ -549,7 +574,20 @@ body.viewing .bar{z-index:21}
   var vclose = document.getElementById("vclose");
   var galhint = document.getElementById("galhint");
   var viewBtns = document.querySelectorAll("[data-view]");
-  var view = mem.get("furniture-view") === "gallery" ? "gallery" : "details";
+  var viewbar = document.getElementById("viewbar");
+  var carnav = document.getElementById("carnav");
+  var carpos = document.getElementById("carpos");
+  var carprev = document.getElementById("carprev");
+  var carnext = document.getElementById("carnext");
+  var VIEWS = { details: 1, gallery: 1, carousel: 1 };
+  var view = mem.get("furniture-view");
+  if (!VIEWS[view]) view = "details";
+  var HINT = {
+    gallery: "<span>Open any piece to see it up close, then swipe or use the arrows for the next one.</span>" +
+      '<span lang="he" dir="rtl">פתחו פריט כדי לראות אותו מקרוב, ואז החליקו או השתמשו בחיצים לפריט הבא.</span>',
+    carousel: "<span>Swipe sideways or use the arrows to browse.</span>" +
+      '<span lang="he" dir="rtl">החליקו לצדדים או השתמשו בחיצים כדי לדפדף.</span>'
+  };
 
   /* cards rise into view as they are scrolled to */
   var io = null;
@@ -627,10 +665,13 @@ body.viewing .bar{z-index:21}
     var list = visible();
     if (!list.length) {
       grid.innerHTML = '<li class="empty">' + "Nothing matches these filters. · " + he("אין פריטים שמתאימים לסינון.") + "</li>";
+      carSync();
       return;
     }
     grid.innerHTML = list.map(function (it) { return cardHTML(it, "li", "pick-"); }).join("");
+    grid.scrollLeft = 0;
     afterRender();
+    carSync();
   }
 
   function afterRender() {
@@ -765,14 +806,47 @@ body.viewing .bar{z-index:21}
     if (top < 0) window.scrollTo({ top: window.pageYOffset + top - 84, behavior: reduceMotion ? "auto" : "smooth" });
   }
 
-  /* view toggle: detailed cards or a compact gallery */
+  /* view toggle: detailed cards, a compact gallery, or a sideways carousel */
   function applyView() {
     grid.classList.toggle("gal", view === "gallery");
-    galhint.hidden = view !== "gallery";
+    grid.classList.toggle("car", view === "carousel");
+    viewbar.hidden = view === "details";
+    carnav.hidden = view !== "carousel";
+    galhint.innerHTML = HINT[view] || "";
     Array.prototype.forEach.call(viewBtns, function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-view") === view ? "true" : "false");
     });
   }
+
+  /* carousel: the arrows move one screenful, the counter shows which pieces are in view */
+  var carPer = 1;
+  var carStepPx = 0;
+  function carSync() {
+    if (view !== "carousel") return;
+    var cards = grid.querySelectorAll(".card");
+    if (!cards.length) {
+      carpos.textContent = "";
+      carprev.disabled = carnext.disabled = true;
+      return;
+    }
+    var cs = window.getComputedStyle(grid);
+    var gap = parseFloat(cs.columnGap) || 0;
+    var pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    carStepPx = cards[0].getBoundingClientRect().width + gap;
+    carPer = Math.max(1, Math.floor((grid.clientWidth - pad + gap + 1) / carStepPx));
+    var first = Math.min(cards.length - 1, Math.round(grid.scrollLeft / carStepPx));
+    var last = Math.min(cards.length, first + carPer);
+    carpos.textContent = (first + 1 === last ? String(last) : (first + 1) + "-" + last) + " / " + cards.length;
+    carprev.disabled = grid.scrollLeft <= 2;
+    carnext.disabled = grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 2;
+  }
+  function carGo(dir) {
+    grid.scrollBy({ left: dir * carPer * carStepPx, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+  carprev.addEventListener("click", function () { carGo(-1); });
+  carnext.addEventListener("click", function () { carGo(1); });
+  grid.addEventListener("scroll", carSync);
+
   Array.prototype.forEach.call(viewBtns, function (b) {
     b.addEventListener("click", function () {
       var next = b.getAttribute("data-view");
@@ -857,6 +931,7 @@ body.viewing .bar{z-index:21}
   });
   window.addEventListener("resize", function () {
     setBarHeight();
+    carSync();
     if (vopen) vGo(vwant, false);
   });
 

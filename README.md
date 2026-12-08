@@ -30,7 +30,7 @@ Open `items.js` and edit the item.
 
 ## Views
 
-Visitors can switch between two views with the toggle next to the filters. Details shows full cards with descriptions. Gallery shows small photo tiles, and opening a tile shows one piece per screen that can be swiped or stepped through with the arrows. The choice is remembered on the visitor's device.
+Visitors can switch between three views with the toggle next to the filters. Details shows full cards with descriptions. Gallery shows small photo tiles, and opening a tile shows one piece per screen that can be swiped or stepped through with the arrows. Carousel shows the full cards in one row that scrolls sideways. The choice is remembered on the visitor's device.
 
 The intro text and the three "How this works" steps are plain HTML near the top of `index.html`.
 
