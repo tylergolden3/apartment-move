@@ -47,7 +47,16 @@ a{color:var(--accent)}
 .intro p.how{color:var(--ink);font-size:17.5px}
 .intro [lang="he"] p:not(.h1){font-size:18px}
 .intro [lang="he"] p.how{font-size:16px;line-height:1.6}
-.count{padding:0 0 18px}
+.count{padding:0 0 14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 24px}
+.chip{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--head);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 12px;cursor:pointer;transition:transform .35s ease,box-shadow .35s ease,background .35s ease,color .35s ease,border-color .35s ease}
+.chip [lang="he"]{letter-spacing:.02em;font-size:13px}
+.chip .n{color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:0}
+.chip:hover{transform:translateY(-2px);box-shadow:0 8px 16px -10px rgb(var(--lift) / .55);border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip[aria-pressed="true"] .n{color:var(--on-accent);opacity:.75}
+.grid.fast .card{animation-delay:calc(var(--i,0) * 35ms)}
+.empty{grid-column:1/-1;margin:0;padding:40px 0;color:var(--muted);font-size:19px}
 
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;list-style:none;margin:0;padding:0}
@@ -114,6 +123,8 @@ a{color:var(--accent)}
   .intro{grid-template-columns:1fr;padding:34px 0 26px}
 }
 @media (max-width:520px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
   .grid{gap:20px}
   .btn{flex:1 1 100%}
   .sum{flex-basis:60%}
@@ -144,6 +155,7 @@ a{color:var(--accent)}
     <p class="caps" id="count-en"></p>
     <p class="caps" id="count-he" lang="he" dir="rtl"></p>
   </div>
+  <div class="filters in" style="--i:3" id="filters" role="group" aria-label="Filter by category"></div>
   <ul class="grid" id="grid"></ul>
 
   <footer class="foot pair">
@@ -241,12 +253,34 @@ a{color:var(--accent)}
     return (order[a.status] || 0) - (order[b.status] || 0);
   });
 
+  var cats = data.categories || [];
+  var activeCat = "all";
+  var filtersEl = document.getElementById("filters");
+  function visible() {
+    return activeCat === "all" ? items : items.filter(function (it) { return it.category === activeCat; });
+  }
+  function renderFilters() {
+    if (!cats.length) { filtersEl.hidden = true; return; }
+    var chips = [{ id: "all", en: "All", he: "הכול", n: items.length }].concat(cats.map(function (c) {
+      return { id: c.id, en: c.en, he: c.he, n: items.filter(function (it) { return it.category === c.id; }).length };
+    }).filter(function (c) { return c.n > 0; }));
+    filtersEl.innerHTML = chips.map(function (c) {
+      return '<button type="button" class="chip" data-cat="' + esc(c.id) + '" aria-pressed="' + (c.id === activeCat) + '">' +
+        "<span>" + esc(c.en) + "</span>" + he(c.he) + '<span class="n">' + c.n + "</span></button>";
+    }).join("");
+  }
+
   var grid = document.getElementById("grid");
   var wa = document.getElementById("wa");
   var clear = document.getElementById("clear");
 
   function renderGrid() {
-    grid.innerHTML = items.map(function (it, i) {
+    var list = visible();
+    if (!list.length) {
+      grid.innerHTML = '<li class="empty">' + "Nothing in this category right now. · " + he("אין כרגע פריטים בקטגוריה הזאת.") + "</li>";
+      return;
+    }
+    grid.innerHTML = list.map(function (it, i) {
       var sold = it.status === "sold";
       var on = picked.indexOf(it.id) >= 0;
       var shots = it.images && it.images.length ? it.images : (it.image ? [it.image] : []);
@@ -351,6 +385,15 @@ a{color:var(--accent)}
     if (c) c.textContent = (Math.round(sc.scrollLeft / sc.clientWidth) + 1) + " / " + c.getAttribute("data-total");
   }, true);
 
+  filtersEl.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".chip") : null;
+    if (!b) return;
+    activeCat = b.getAttribute("data-cat");
+    grid.classList.add("fast");
+    renderFilters();
+    renderGrid();
+  });
+
   clear.addEventListener("click", function () {
     picked = [];
     mem.set("furniture-picked", "[]");
@@ -363,6 +406,7 @@ a{color:var(--accent)}
   });
 
   renderCount();
+  renderFilters();
   renderGrid();
   renderBar();
 })();

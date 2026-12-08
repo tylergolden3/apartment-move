@@ -1,6 +1,7 @@
 /*
   Catalogue data. This is the only file that changes when stock changes.
 
+  category: one of the ids in the categories list below (drives the filter buttons)
   status:  "available" | "reserved" | "sold"
   price:   asking price in shekels
   paid:    what the piece cost new (shown as a small note, delete the line to hide it)
@@ -10,9 +11,18 @@
 */
 window.CATALOGUE = {
   whatsapp: "972548644606",
+  categories: [
+    { id: "living", en: "Living room", he: "סלון" },
+    { id: "dining", en: "Dining and kitchen", he: "פינת אוכל ומטבח" },
+    { id: "bedroom", en: "Bedroom and office", he: "חדר שינה ומשרד" },
+    { id: "appliances", en: "Appliances and TV", he: "מוצרי חשמל" },
+    { id: "lighting", en: "Lighting", he: "תאורה" },
+    { id: "outdoor", en: "Balcony and bath", he: "מרפסת ואמבטיה" }
+  ],
   items: [
     {
       id: "rug-madrid",
+      category: "living",
       status: "available",
       price: 500,
       paid: 1192,
@@ -28,6 +38,7 @@ window.CATALOGUE = {
     },
     {
       id: "coffee-table-bonny",
+      category: "living",
       status: "available",
       price: 200,
       paid: 348,
@@ -43,6 +54,7 @@ window.CATALOGUE = {
     },
     {
       id: "table-mariedamm",
+      category: "dining",
       status: "available",
       price: 500,
       paid: 995,
@@ -58,6 +70,7 @@ window.CATALOGUE = {
     },
     {
       id: "garden-set-tarno",
+      category: "outdoor",
       status: "available",
       price: 150,
       paid: 395,
@@ -73,6 +86,7 @@ window.CATALOGUE = {
     },
     {
       id: "chairs-modo",
+      category: "dining",
       status: "available",
       price: 2000,
       paid: 3164,
@@ -88,6 +102,7 @@ window.CATALOGUE = {
     },
     {
       id: "lamp-meshi",
+      category: "lighting",
       status: "available",
       price: 150,
       paid: 363.5,
@@ -103,6 +118,7 @@ window.CATALOGUE = {
     },
     {
       id: "couch",
+      category: "living",
       status: "available",
       price: 1500,
       paid: 3500,
@@ -118,6 +134,7 @@ window.CATALOGUE = {
     },
     {
       id: "tv-stand-park",
+      category: "living",
       status: "available",
       price: 1500,
       paid: 2225,
@@ -133,6 +150,7 @@ window.CATALOGUE = {
     },
     {
       id: "bookshelf-fluo",
+      category: "living",
       status: "available",
       price: 1500,
       paid: 2225,
@@ -148,6 +166,7 @@ window.CATALOGUE = {
     },
     {
       id: "desk-keisar",
+      category: "bedroom",
       status: "available",
       price: 1000,
       paid: 2199,
@@ -163,6 +182,7 @@ window.CATALOGUE = {
     },
     {
       id: "kitchen-island-vadholma",
+      category: "dining",
       status: "available",
       price: 1000,
       paid: 3395,
@@ -178,6 +198,7 @@ window.CATALOGUE = {
     },
     {
       id: "armchair-united-seats",
+      category: "living",
       status: "available",
       price: 500,
       images: ["images/armchair-united-seats.jpg"],
@@ -192,6 +213,7 @@ window.CATALOGUE = {
     },
     {
       id: "dishwasher-luxor",
+      category: "appliances",
       status: "available",
       price: 350,
       paid: 944,
@@ -207,6 +229,7 @@ window.CATALOGUE = {
     },
     {
       id: "toaster-oven-sauter",
+      category: "appliances",
       status: "available",
       price: 300,
       paid: 649,
@@ -222,6 +245,7 @@ window.CATALOGUE = {
     },
     {
       id: "tv-samsung",
+      category: "appliances",
       status: "available",
       price: 350,
       images: ["images/tv-samsung.jpg"],
@@ -236,6 +260,7 @@ window.CATALOGUE = {
     },
     {
       id: "shelf-bamboo",
+      category: "outdoor",
       status: "available",
       price: 100,
       images: ["images/shelf-bamboo.jpg"],
@@ -250,6 +275,7 @@ window.CATALOGUE = {
     },
     {
       id: "lamp-fado",
+      category: "lighting",
       status: "available",
       price: 50,
       images: ["images/lamp-fado.jpg"],
@@ -264,6 +290,7 @@ window.CATALOGUE = {
     },
     {
       id: "tray-table-gladom",
+      category: "living",
       status: "available",
       price: 25,
       images: ["images/tray-table-gladom.jpg"],
@@ -278,6 +305,7 @@ window.CATALOGUE = {
     },
     {
       id: "nespresso-essenza-mini",
+      category: "appliances",
       status: "available",
       price: 300,
       images: ["images/nespresso-essenza-mini.jpg"],
@@ -292,6 +320,7 @@ window.CATALOGUE = {
     },
     {
       id: "grill-ninja-eg203",
+      category: "appliances",
       status: "available",
       price: 300,
       paid: 713,
@@ -307,6 +336,7 @@ window.CATALOGUE = {
     },
     {
       id: "blender-nutri-ninja",
+      category: "appliances",
       status: "available",
       price: 250,
       paid: 549,
@@ -322,6 +352,7 @@ window.CATALOGUE = {
     },
     {
       id: "bed-frame-organic",
+      category: "bedroom",
       status: "available",
       price: 500,
       paid: 979,
@@ -337,6 +368,7 @@ window.CATALOGUE = {
     },
     {
       id: "mattress-cool-master",
+      category: "bedroom",
       status: "available",
       price: 3500,
       paid: 5390,

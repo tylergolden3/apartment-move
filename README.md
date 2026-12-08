@@ -25,7 +25,8 @@ Open `items.js` and edit the item.
 - Change a price: edit `price`.
 - Hide the "new" price note: delete the `paid` line.
 - Add or swap a photo: put the file in `images/` and list it in `images: ["images/your-file.jpg"]`. List several files to get a swipeable gallery, the first one is the main photo. An empty list `[]` shows a "Photo on request" tile.
-- Add an item: copy an existing block, give it a new `id`, and fill in both languages.
+- Add an item: copy an existing block, give it a new `id`, set its `category`, and fill in both languages.
+- Categories: the filter buttons come from the `categories` list at the top of `items.js`. Rename one there, or add a new one and use its `id` on the items. A category with no items is hidden.
 
 The WhatsApp number is the `whatsapp` value at the top of `items.js`, digits only with country code.
 
