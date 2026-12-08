@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Furniture for sale</title>
 <meta name="claude:search" content="A bilingual catalogue of second-hand furniture and home appliances for sale, with English and Hebrew shown together on one page, for pick-up in central Tel Aviv. Visitors filter by category and availability, tick the pieces they like and send one WhatsApp message asking if they are still available. Calm editorial look with a floating sale banner, a grid of product cards with photos and prices, and a selection bar that slides up from the bottom. Also a moving sale list or apartment sale page.">
-<meta name="description" content="Furniture for sale. Pick-up in central Tel Aviv, cash or Bit only.">
+<meta name="description" content="Furniture for sale. Pick-up in central Tel Aviv, cash or BIT only.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,18 +44,20 @@ button{font-family:inherit}
 /* floating banner + chat button */
 .float{position:sticky;top:12px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;pointer-events:none;animation:drop .8s var(--ease) backwards}
 .float>*{pointer-events:auto}
-.float .gap{width:44px;flex:none;visibility:hidden}
+.float .gap{width:48px;flex:none;visibility:hidden}
 .pill,.chat{background:var(--card);background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 14px 30px -20px rgb(var(--lift) / .7)}
-.pill{display:inline-flex;align-items:center;gap:10px;min-width:0;padding:10px 20px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--head)}
-.mega{display:inline-block;font-size:17px;transform-origin:30% 70%;animation:shout 5.5s ease-in-out infinite}
+.pill{display:inline-flex;align-items:center;gap:10px;min-width:0;height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:500;background:#fac775;color:#412402;border-color:transparent;--rc:rgb(239 159 39 / .5);animation:flash 5s infinite,ring 5s infinite}
+@keyframes flash{0%,80%,88%,96%,100%{filter:none}84%,92%{filter:brightness(1.2)}}
+@keyframes ring{0%,60%{box-shadow:0 0 0 0 var(--rc),0 14px 30px -20px rgb(var(--lift) / .7)}82%{box-shadow:0 0 0 10px transparent,0 14px 30px -20px rgb(var(--lift) / .7)}100%{box-shadow:0 0 0 0 transparent,0 14px 30px -20px rgb(var(--lift) / .7)}}
+.mega{display:inline-block;font-size:18px;transform-origin:30% 70%;animation:shout 5s ease-in-out infinite}
 @keyframes shout{0%,78%,100%{transform:rotate(0)}82%{transform:rotate(-16deg)}86%{transform:rotate(11deg)}90%{transform:rotate(-8deg)}94%{transform:rotate(4deg)}}
 .swap{display:grid;min-width:0}
 .swap>span{grid-area:1/1;justify-self:center;white-space:nowrap;animation:swap 9s var(--ease) infinite}
 .swap>span:nth-child(2){animation-delay:-4.5s}
 @keyframes swap{0%{opacity:0;transform:translateY(9px)}7%,43%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){.swap{display:flex;flex-direction:column;align-items:center}}
-.chat{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--accent);transition:transform .4s var(--ease),box-shadow .4s var(--ease),color .3s ease}
-.chat:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 18px 30px -18px rgb(var(--lift) / .9)}
+.chat{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#1d9e75;color:#ffffff;border-color:transparent;--rc:rgb(29 158 117 / .45);animation:ring 3.2s infinite;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.chat:hover{transform:translateY(-3px) scale(1.05)}
 .chat:active{transform:scale(.96)}
 
 /* intro: English left, Hebrew right */
@@ -64,7 +66,8 @@ button{font-family:inherit}
 .intro h1,.intro .h1{font-family:var(--display);font-size:clamp(40px,6vw,62px);line-height:1.05;font-weight:600;color:var(--head);margin:0 0 16px;text-wrap:balance}
 .intro .h1{font-weight:700;font-size:clamp(36px,5.4vw,56px);line-height:1.14}
 .intro p{margin:0 0 8px;font-size:18px;line-height:1.5;color:var(--head)}
-.intro p.how{color:var(--muted);font-size:15.5px}
+.intro p.how{color:var(--muted);font-size:13.5px;line-height:1.55;margin:16px 0 0;padding-top:13px;border-top:1px solid var(--line);max-width:36em}
+.intro p.how strong{font-weight:500;color:var(--head)}
 .count{padding:0 0 14px}
 
 /* filters */
@@ -157,8 +160,9 @@ button{font-family:inherit}
 @media (max-width:520px){
   .float{top:8px;padding-top:10px}
   .float .gap{display:none}
-  .pill{padding:9px 14px;font-size:13px;gap:8px}
-  .mega{font-size:15px}
+  .pill{height:44px;padding:0 14px;font-size:13px;gap:8px}
+  .chat{width:44px;height:44px}
+  .mega{font-size:16px}
   .intro p{font-size:17px}
   .field{flex:1 1 100%}
   .grid{gap:18px}
@@ -175,25 +179,27 @@ button{font-family:inherit}
     <p class="pill" style="margin:0">
       <span class="mega" aria-hidden="true">📣</span>
       <span class="swap">
-        <span>Everything must go. On sale now.</span>
-        <span lang="he" dir="rtl">הכול חייב ללכת. במבצע עכשיו.</span>
+        <span>Everything must go. On sale now!</span>
+        <span lang="he" dir="rtl">הכול חייב ללכת. במבצע עכשיו!</span>
       </span>
     </p>
     <a class="chat wa-general" target="_blank" rel="noopener" aria-label="General question on WhatsApp" title="General question? WhatsApp · שאלה כללית? וואטסאפ">
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8 8 0 0 1-11.9 7l-4.6 1.4 1.5-4.4a8 8 0 1 1 15-4Z"/><path d="M9 10.2h6M9 13.4h3.6"/></svg>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8 8 0 0 1-11.9 7l-4.6 1.4 1.5-4.4a8 8 0 1 1 15-4Z"/><path d="M9 10.2h6M9 13.4h3.6"/></svg>
     </a>
   </div>
 
   <section class="intro">
     <div class="in" style="--i:1">
       <h1>Furniture for sale</h1>
-      <p>Everything here is for pick-up in central Tel Aviv. Cash or Bit only.</p>
-      <p class="how">Tick the pieces you like, then send one WhatsApp message to ask if they are still available.</p>
+      <p>Everything here is for pick-up in central Tel Aviv. Cash or BIT only.</p>
+      <p>Everything listed here has been recently purchased within the last few years and is in very good condition.</p>
+      <p class="how"><strong>How this works:</strong> Tick the pieces you are interested in, then use the Ask on WhatsApp button at the bottom to see if they're still available.</p>
     </div>
     <div class="in" style="--i:2" lang="he" dir="rtl">
       <p class="h1">רהיטים למכירה</p>
       <p>כל הפריטים לאיסוף עצמי ממרכז תל אביב. תשלום במזומן או בביט בלבד.</p>
-      <p class="how">סמנו את הפריטים שמעניינים אתכם ושלחו הודעת וואטסאפ אחת כדי לבדוק שהם עדיין זמינים.</p>
+      <p>כל הפריטים נרכשו בשנים האחרונות ונמצאים במצב טוב מאוד.</p>
+      <p class="how"><strong>איך זה עובד:</strong> סמנו את הפריטים שמעניינים אתכם, ואז לחצו על כפתור "שליחה בוואטסאפ" בתחתית כדי לבדוק אם הם עדיין זמינים.</p>
     </div>
   </section>
 
@@ -214,7 +220,7 @@ button{font-family:inherit}
   <ul class="grid" id="grid"></ul>
 
   <footer class="foot pair">
-    <p>Pick-up in central Tel Aviv. Cash or Bit only. Prices in shekels.</p>
+    <p>Pick-up in central Tel Aviv. Cash or BIT only. Prices in shekels.</p>
     <p lang="he" dir="rtl">איסוף עצמי ממרכז תל אביב. מזומן או ביט בלבד. המחירים בשקלים.</p>
     <p style="flex-basis:100%"><a class="wa-general" target="_blank" rel="noopener">Questions? Message me on WhatsApp · <span lang="he" dir="rtl">שאלות? כתבו לי בוואטסאפ</span></a></p>
   </footer>
