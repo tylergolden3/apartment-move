@@ -319,6 +319,36 @@ window.CATALOGUE = {
         en: "Nutri Ninja Auto-iQ blender, 1000 W, strong enough to crush ice and frozen fruit. Two Auto-iQ programs run at one touch. Good for shakes and smoothies, spreads and sauces.",
         he: "בלנדר Nutri Ninja Auto-iQ בהספק 1000W, חזק מספיק לריסוק קרח ופירות קפואים. שתי תוכניות Auto-iQ בלחיצה אחת. מתאים לשייקים, ממרחים ורטבים."
       }
+    },
+    {
+      id: "bed-frame-organic",
+      status: "available",
+      price: 500,
+      paid: 979,
+      images: ["images/bed-frame-organic.jpg"],
+      store: { en: "Organic Bed", he: "Organic Bed" },
+      link: { kind: "listing", url: "https://organicbed.co.il/product/%D7%91%D7%A1%D7%99%D7%A1-%D7%9E%D7%99%D7%98%D7%94-%D7%A2%D7%9D-%D7%9E%D7%A1%D7%92%D7%A8%D7%AA-%D7%A7%D7%93%D7%9E%D7%99%D7%AA-%D7%95%D7%9E%D7%A9%D7%A2%D7%A0%D7%AA-%D7%92%D7%91-%D7%A0%D7%9E%D7%95%D7%9B/" },
+      title: { en: "Pine bed frame, 160 x 190", he: "בסיס מיטה מעץ אורן, 160x190" },
+      size: { en: "For a 160 x 190 cm mattress, 26 cm high", he: "למזרן 160x190 ס\"מ, גובה 26 ס\"מ" },
+      desc: {
+        en: "Bed base from Organic Bed in 100% natural solid pine, for a 160 x 190 cm mattress. Low profile at 26 cm high, with a front frame that keeps the mattress in place and a low headboard, 80 cm high.",
+        he: "בסיס מיטה מבית Organic Bed מעץ אורן מלא 100% טבעי, למזרן 160x190 ס\"מ. בסיס נמוך בגובה 26 ס\"מ, עם מסגרת קדמית שמחזיקה את המזרן במקום ומשענת גב נמוכה בגובה 80 ס\"מ."
+      }
+    },
+    {
+      id: "mattress-cool-master",
+      status: "available",
+      price: 3500,
+      paid: 5390,
+      images: ["images/mattress-cool-master.jpg"],
+      store: { en: "Dr. Gav", he: "ד\"ר גב" },
+      link: { kind: "listing", url: "https://www.dr-gav.co.il/0328daa4" },
+      title: { en: "The Cool Master mattress, 160 x 190", he: "מזרן THE COOL MASTER, 160x190" },
+      size: { en: "160 x 190 cm, 30 cm thick", he: "160x190 ס\"מ, עובי 30 ס\"מ" },
+      desc: {
+        en: "Dr. Gav The Cool Master double mattress, 160 x 190 cm and 30 cm thick. Pocket springs with seven comfort zones, a Eurotop layer of gel latex and cooling visco foam, and an anti-allergenic cover with a cooling effect. Medium firmness.",
+        he: "מזרן זוגי THE COOL MASTER של ד\"ר גב, 160x190 ס\"מ ובעובי 30 ס\"מ. מערכת קפיצים מבודדים עם 7 אזורי נוחות, שכבת יורוטופ מלטקס ג'ל וויסקו COOL, ובד עליון אנטי אלרגני עם אפקט קירור. דרגת קושי בינונית."
+      }
     }
   ]
 };
