@@ -24,7 +24,7 @@ window.CATALOGUE = {
       id: "rug-madrid",
       category: "living",
       status: "available",
-      price: 500,
+      price: 750,
       paid: 1192,
       images: ["images/rug-madrid.jpg"],
       store: { en: "Carpet Shop", he: "השטיח האדום" },
