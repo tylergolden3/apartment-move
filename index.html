@@ -136,8 +136,22 @@ button{font-family:inherit}
 .empty{grid-column:1/-1;margin:0;padding:40px 0;color:var(--muted);font-size:17px}
 
 /* footer + inquiry bar */
-.foot{padding:44px 0 0;color:var(--muted);font-size:14.5px}
+.foot{margin-top:64px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .foot p{margin:0}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.facts li{display:flex;gap:14px;padding:26px 26px 24px;border-inline-start:1px solid var(--line)}
+.facts li:first-child{border-inline-start:0}
+.facts .ico{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--accent)}
+.facts .fv{font-size:16px;font-weight:500;color:var(--head);line-height:1.35;margin-top:5px}
+.facts .fv[lang="he"]{font-size:14.5px;font-weight:400;color:var(--muted);margin-top:1px;text-align:left}
+.askrow{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:20px 26px;border-top:1px solid var(--line);background:var(--bg)}
+.askrow .q{font-size:16px;font-weight:500;color:var(--head);line-height:1.35}
+.askrow .q[lang="he"]{font-size:14.5px;font-weight:400;color:var(--muted);text-align:left}
+.askbtn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 18px;border-radius:999px;background:#1d9e75;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.askbtn .lb{display:flex;gap:10px;align-items:baseline}
+.askbtn [lang="he"]{font-weight:500}
+.askbtn:hover{transform:translateY(-2px);box-shadow:0 14px 24px -14px rgb(29 158 117 / .9)}
+.askbtn:active{transform:scale(.98)}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -18px 34px -26px rgb(var(--lift) / .8);z-index:5;transform:translateY(110%);transition:transform .6s var(--ease)}
 .bar.on{transform:none}
 .bar-in{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding-block:13px}
@@ -156,6 +170,9 @@ button{font-family:inherit}
 .btn[aria-disabled="true"]{background:transparent;color:var(--muted);border-color:var(--line);cursor:default;transform:none;box-shadow:none}
 @media (max-width:760px){
   .intro{grid-template-columns:1fr;gap:22px;padding:30px 0 30px}
+  .facts{grid-template-columns:1fr}
+  .facts li{padding:18px 20px;border-inline-start:0;border-top:1px solid var(--line)}
+  .facts li:first-child{border-top:0}
 }
 @media (max-width:520px){
   .float{top:8px;padding-top:10px}
@@ -165,6 +182,10 @@ button{font-family:inherit}
   .mega{font-size:16px}
   .intro p{font-size:17px}
   .field{flex:1 1 100%}
+  .foot{margin-top:44px}
+  .askrow{padding:18px 20px}
+  .askbtn{width:100%;justify-content:center;height:auto;min-height:56px;padding:9px 20px;gap:12px}
+  .askbtn .lb{flex-direction:column;align-items:flex-start;gap:0;line-height:1.3}
   .grid{gap:18px}
   .nav{width:42px;height:42px;margin-top:-21px}
   .btn{flex:1 1 100%}
@@ -219,10 +240,43 @@ button{font-family:inherit}
   </div>
   <ul class="grid" id="grid"></ul>
 
-  <footer class="foot pair">
-    <p>Pick-up in central Tel Aviv. Cash or BIT only. Prices in shekels.</p>
-    <p lang="he" dir="rtl">איסוף עצמי ממרכז תל אביב. מזומן או ביט בלבד. המחירים בשקלים.</p>
-    <p style="flex-basis:100%"><a class="wa-general" target="_blank" rel="noopener">Questions? Message me on WhatsApp · <span lang="he" dir="rtl">שאלות? כתבו לי בוואטסאפ</span></a></p>
+  <footer class="foot">
+    <ul class="facts">
+      <li>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.400-6.500 11-6.500 11Z"/><circle cx="12" cy="10" r="2.400"/></svg></span>
+        <div>
+          <p class="caps">Pick-up · <span lang="he" dir="rtl">איסוף עצמי</span></p>
+          <p class="fv">Central Tel Aviv</p>
+          <p class="fv" lang="he" dir="rtl">מרכז תל אביב</p>
+        </div>
+      </li>
+      <li>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.500" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.300"/><path d="M6.500 12h.010M17.500 12h.010"/></svg></span>
+        <div>
+          <p class="caps">Payment · <span lang="he" dir="rtl">תשלום</span></p>
+          <p class="fv">Cash or BIT only</p>
+          <p class="fv" lang="he" dir="rtl">מזומן או ביט בלבד</p>
+        </div>
+      </li>
+      <li>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.600 3.500H5a1.500 1.500 0 0 0-1.500 1.500v7.600a1.500 1.500 0 0 0 .440 1.060l6.900 6.900a1.500 1.500 0 0 0 2.120 0l7.600-7.600a1.500 1.500 0 0 0 0-2.120l-6.900-6.900a1.500 1.500 0 0 0-1.060-.440Z"/><circle cx="8" cy="8" r="1.300"/></svg></span>
+        <div>
+          <p class="caps">Prices · <span lang="he" dir="rtl">מחירים</span></p>
+          <p class="fv">In shekels</p>
+          <p class="fv" lang="he" dir="rtl">בשקלים</p>
+        </div>
+      </li>
+    </ul>
+    <div class="askrow">
+      <div>
+        <p class="q">Have a question?</p>
+        <p class="q" lang="he" dir="rtl">יש לכם שאלה?</p>
+      </div>
+      <a class="askbtn wa-general" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.600a8 8 0 0 1-11.900 7l-4.600 1.400 1.500-4.400a8 8 0 1 1 15-4Z"/><path d="M9 10.200h6M9 13.400h3.600"/></svg>
+        <span class="lb"><span>Message me on WhatsApp</span><span lang="he" dir="rtl">כתבו לי בוואטסאפ</span></span>
+      </a>
+    </div>
   </footer>
 </div>
 
