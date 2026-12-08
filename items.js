@@ -17,7 +17,9 @@ window.CATALOGUE = {
     { id: "bedroom", en: "Bedroom and office", he: "חדר שינה ומשרד" },
     { id: "appliances", en: "Appliances and TV", he: "מוצרי חשמל" },
     { id: "lighting", en: "Lighting", he: "תאורה" },
-    { id: "outdoor", en: "Balcony and bath", he: "מרפסת ואמבטיה" }
+    { id: "outdoor", en: "Balcony and bath", he: "מרפסת ואמבטיה" },
+    { id: "kitchenware", en: "Kitchenware", he: "כלי מטבח" },
+    { id: "decor", en: "Decor and textiles", he: "עיצוב וטקסטיל" }
   ],
   items: [
     {
@@ -53,70 +55,6 @@ window.CATALOGUE = {
       }
     },
     {
-      id: "table-mariedamm",
-      category: "dining",
-      status: "available",
-      price: 500,
-      paid: 995,
-      images: ["images/table-mariedamm.jpg"],
-      store: { en: "IKEA", he: "איקאה" },
-      link: { kind: "listing", url: "https://www.ikea.com/ie/en/p/mariedamm-table-black-marble-effect-70492645/" },
-      title: { en: "MARIEDAMM round dining table", he: "שולחן אוכל עגול MARIEDAMM" },
-      size: { en: "105 cm across, 75 cm high", he: "קוטר 105 ס\"מ, גובה 75 ס\"מ" },
-      desc: {
-        en: "IKEA MARIEDAMM round dining table, 105 cm across and 75 cm high. Black marble-effect top on a sturdy black powder-coated steel base with crossed legs. Seats up to four and fits well in small spaces.",
-        he: "שולחן אוכל עגול MARIEDAMM מאיקאה, קוטר 105 ס\"מ וגובה 75 ס\"מ. פלטה במראה שיש שחור על בסיס פלדה שחור ויציב עם רגליים מוצלבות. מתאים לישיבה של עד ארבעה ומשתלב היטב בחללים קטנים."
-      }
-    },
-    {
-      id: "garden-set-tarno",
-      category: "outdoor",
-      status: "available",
-      price: 150,
-      paid: 395,
-      images: ["images/garden-set-tarno.jpg"],
-      store: { en: "IKEA", he: "איקאה" },
-      link: { kind: "listing", url: "https://www.ikea.com/il/he/p/taernoe-table-2-chairs-outdoor-black-light-brown-stained-s69898415/" },
-      title: { en: "TÄRNÖ balcony table and 2 chairs", he: "שולחן ושני כיסאות למרפסת TÄRNÖ" },
-      size: { en: "Table and 2 chairs, all fold flat", he: "שולחן ושני כיסאות, הכול מתקפל" },
-      desc: {
-        en: "IKEA TÄRNÖ outdoor set: one table and two chairs in black steel with light brown stained acacia wood. Everything folds flat, so it is ideal for a balcony or a small garden corner.",
-        he: "סט TÄRNÖ מאיקאה למרפסת או לגינה: שולחן ושני כיסאות מפלדה שחורה ועץ שיטה בגוון חום בהיר. הכול מתקפל ונשמר בקלות, מושלם למרפסת או לפינה קטנה בגינה."
-      }
-    },
-    {
-      id: "chairs-modo",
-      category: "dining",
-      status: "available",
-      price: 2000,
-      paid: 3164,
-      images: ["images/chairs-modo.jpg"],
-      store: { en: "Sheepy", he: "Sheepy" },
-      link: { kind: "listing", url: "https://sheepyby.com/product/%D7%9B%D7%99%D7%A1%D7%90-brook/?attribute_pa_wood-color=matte-black" },
-      title: { en: "4 Modo dining chairs, matte black", he: "4 כיסאות אוכל Modo, שחור מט" },
-      size: { en: "Set of 4, seat height 47 cm", he: "סט של 4, גובה מושב 47 ס\"מ" },
-      desc: {
-        en: "Set of four Modo dining chairs from Sheepy in matte black, made in Israel. Slim oven-painted metal legs, an oak veneer seat and a natural rattan backrest in a veneer frame. Each chair is 43 cm wide and 45 cm deep, with a 47 cm seat height and 84 cm to the top of the backrest. Sold as a set of four.",
-        he: "סט של ארבעה כיסאות פינת אוכל Modo מבית Sheepy בגוון שחור מט, תוצרת ישראל. רגלי מתכת דקות צבועות בתנור, מושב פורניר אלון ומשענת ראטן טבעי במסגרת פורניר. רוחב 43 ס\"מ, עומק 45 ס\"מ, גובה מושב 47 ס\"מ וגובה משענת 84 ס\"מ. נמכרים כסט של ארבעה."
-      }
-    },
-    {
-      id: "lamp-meshi",
-      category: "lighting",
-      status: "available",
-      price: 150,
-      paid: 363.5,
-      images: ["images/lamp-meshi.jpg"],
-      store: { en: "Machsanei Teura", he: "מחסני תאורה" },
-      link: { kind: "store", url: "https://www.lighting.co.il/" },
-      title: { en: "Meshi floor lamp", he: "מנורת עמידה משי" },
-      size: { en: "Three globe lights", he: "שלושה גופי תאורה" },
-      desc: {
-        en: "Meshi floor lamp from Machsanei Teura: a slim gold-tone stem with three round globe lights. Gives a warm glow in a living room or a reading corner.",
-        he: "מנורת עמידה משי ממחסני תאורה: מוט דק בגוון זהב עם שלושה גופי תאורה עגולים. נותנת אור חמים לסלון או לפינת קריאה."
-      }
-    },
-    {
       id: "couch",
       category: "living",
       status: "available",
@@ -128,8 +66,8 @@ window.CATALOGUE = {
       title: { en: "L-shaped couch, grey", he: "ספה פינתית, אפור" },
       size: { en: "280 x 180 cm", he: "280x180 ס\"מ" },
       desc: {
-        en: "L-shaped couch in grey fabric, 280 x 180 cm, with the chaise on the left as you face it. Wood-trim base on black legs. Back cushions and scatter cushions included.",
-        he: "ספה פינתית בבד אפור, 280x180 ס\"מ, עם שזלונג בצד שמאל כשעומדים מולה. בסיס בגימור עץ על רגליים שחורות. כולל כריות גב וכריות נוי."
+        en: "L-shaped couch in grey fabric, 280 x 180 cm, with the chaise on the left as you face it. Wood-trim base on black legs. Back cushions and scatter cushions included. The striped cushions, the print and the coffee table in the photo are sold separately.",
+        he: "ספה פינתית בבד אפור, 280x180 ס\"מ, עם שזלונג בצד שמאל כשעומדים מולה. בסיס בגימור עץ על רגליים שחורות. כולל כריות גב וכריות נוי. הכריות המפוספסות, ההדפס ושולחן הקפה שבתמונה נמכרים בנפרד."
       }
     },
     {
@@ -165,19 +103,127 @@ window.CATALOGUE = {
       }
     },
     {
-      id: "desk-keisar",
-      category: "bedroom",
+      id: "armchair-united-seats",
+      category: "living",
       status: "available",
-      price: 1000,
-      paid: 2199,
-      images: ["images/desk-keisar.jpg"],
-      store: { en: "HTZone", he: "HTZone" },
-      link: { kind: "listing", url: "https://www.htzone.co.il/item/92710/%D7%A9%D7%95%D7%9C%D7%97%D7%9F-%D7%97%D7%A9%D7%9E%D7%9C%D7%99-%D7%97%D7%93-%D7%9E%D7%A0%D7%95%D7%A2%D7%99---%D7%93%D7%92%D7%9D-%D7%A1%D7%99%D7%A0%D7%92%D7%9C-%D7%9E%D7%91%D7%99%D7%AA-KEISAR-%D7%A7%D7%99%D7%A1%D7%A8/" },
-      title: { en: "Keisar electric standing desk", he: "שולחן עמידה חשמלי קיסר" },
-      size: { en: "Height adjusts 65 to 130 cm", he: "גובה מתכוונן 65 עד 130 ס\"מ" },
+      price: 500,
+      images: ["images/armchair-united-seats.jpg"],
+      store: { en: "United Seats", he: "יונייטד סיטס" },
+      link: { kind: "store", url: "https://united-seats.com/" },
+      title: { en: "Upholstered armchair, grey-green", he: "כורסה מרופדת, אפור-ירוק" },
+      size: { en: "Rounded armchair on black metal legs", he: "כורסה מעוגלת על רגלי מתכת שחורות" },
       desc: {
-        en: "Keisar electric sit-stand desk (single motor) from HTZone. Height adjusts from 65 to 130 cm at the push of a button, with four memory presets, a digital height display and a USB charging port. Sturdy metal legs, carries up to 70 kg.",
-        he: "שולחן עמידה חשמלי חד מנועי של קיסר (KEISAR), נרכש ב-HTZone. גובה מתכוונן בלחיצת כפתור מ-65 עד 130 ס\"מ, עם ארבעה זיכרונות גובה, צג דיגיטלי ושקע USB להטענה. רגלי מתכת יציבות, נושא עד 70 ק\"ג."
+        en: "Rounded armchair from United Seats in a textured grey-green fabric, on slim black metal legs. Compact and comfortable, good for a bedroom corner, a reading spot or as a desk chair.",
+        he: "כורסה מעוגלת מבית יונייטד סיטס בבד מרקם בגוון אפור-ירוק, על רגלי מתכת שחורות ודקות. קומפקטית ונוחה, מתאימה לפינת חדר שינה, לפינת קריאה או ככיסא לשולחן עבודה."
+      }
+    },
+    {
+      id: "tray-table-gladom",
+      category: "living",
+      status: "available",
+      price: 25,
+      images: ["images/tray-table-gladom.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "listing", url: "https://www.ikea.com/ie/en/p/gladom-tray-table-black-50411990" },
+      title: { en: "GLADOM tray side table, black", he: "שולחן צד עם מגש GLADOM, שחור" },
+      size: { en: "45 cm across, 53 cm high", he: "קוטר 45 ס\"מ, גובה 53 ס\"מ" },
+      desc: {
+        en: "IKEA GLADOM side table in black steel, 45 cm across and 53 cm high. The round tray top lifts off for serving. Light and easy to move, good as a bedside or plant table.",
+        he: "שולחן צד GLADOM מאיקאה מפלדה שחורה, קוטר 45 ס\"מ וגובה 53 ס\"מ. המגש העגול העליון נשלף ומשמש להגשה. קל ונוח להזזה, מתאים כשולחן צד למיטה או לעציץ."
+      }
+    },
+    {
+      id: "sofa-buddy",
+      category: "living",
+      status: "available",
+      price: 1500,
+      paid: 2990,
+      images: ["images/sofa-buddy.jpg"],
+      store: { en: "Dr. Gav", he: "ד\"ר גב" },
+      link: { kind: "listing", url: "https://www.dr-gav.co.il/sleep/beds/sofa-beds/0e338bc5" },
+      title: { en: "Buddy sofa bed, grey", he: "ספת אירוח BUDDY, אפור" },
+      size: { en: "Three seats, opens into a guest bed", he: "שלושה מושבים, נפתחת למיטת אירוח" },
+      desc: {
+        en: "Buddy guest sofa from Dr. Gav in grey fabric with matte black metal legs. A three-seat sofa that folds down into a bed for guests, with sprung seats and two pull-out support legs for the bed position. Good for a study, a guest room or a small living room.",
+        he: "ספת אירוח BUDDY של ד\"ר גב בבד אפור עם רגלי מתכת בשחור מט. ספה תלת-מושבית שנפתחת למיטה לאורחים, עם מושבי קפיצים ושתי רגלי תמיכה נשלפות למצב מיטה. מתאימה לחדר עבודה, לחדר אירוח או לסלון קטן."
+      }
+    },
+    {
+      id: "trolley-cube",
+      category: "living",
+      status: "available",
+      price: 450,
+      paid: 900,
+      images: ["images/trolley-cube.jpg"],
+      store: { en: "Yonti Tokyo", he: "Yonti Tokyo" },
+      link: { kind: "listing", url: "https://yontitokyo.co.il/collections/%D7%A2%D7%92%D7%9C%D7%95%D7%AA-%D7%9E%D7%A9%D7%A7%D7%90%D7%95%D7%AA/products/%D7%A9%D7%95%D7%9C%D7%97%D7%9F-%D7%A6%D7%93-%D7%A0%D7%99%D7%99%D7%93-wack" },
+      title: { en: "Chrome and black cube trolley", he: "עגלת קובייה בכרום ושחור" },
+      size: { en: "Two levels, on wheels", he: "שני מפלסים, על גלגלים" },
+      desc: {
+        en: "Two-level cube trolley on wheels from Yonti Tokyo, with a chrome frame and black shelves. Works as a bar cart or a side table.",
+        he: "עגלת קובייה בשני מפלסים על גלגלים מבית Yonti Tokyo, עם שלד כרום ומדפים שחורים. מתאימה כעגלת בר או כשולחן צד."
+      }
+    },
+    {
+      id: "pedestal-green",
+      category: "living",
+      status: "available",
+      price: 250,
+      images: ["images/pedestal-green.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Green tiled pedestal table", he: "שולחן עמוד בחיפוי אריחים ירוקים" },
+      size: { en: "Glossy green tiles, white grout", he: "אריחים ירוקים מבריקים, רובה לבנה" },
+      desc: {
+        en: "Tall pedestal table covered in glossy dark green tiles with white grout. Works as a plant stand or an entry table. The plant in the photo is not included.",
+        he: "שולחן עמוד גבוה בחיפוי אריחים מבריקים בירוק כהה עם רובה לבנה. מתאים כמעמד לעציץ או כשולחן כניסה. העציץ שבתמונה אינו כלול."
+      }
+    },
+    {
+      id: "corner-shelf",
+      category: "living",
+      status: "available",
+      price: 20,
+      images: ["images/corner-shelf.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Black corner shelf stand", he: "מעמד מדפים פינתי שחור" },
+      size: { en: "Two tiers, metal", he: "שתי קומות, מתכת" },
+      desc: {
+        en: "Two-tier corner stand in matte black metal.",
+        he: "מעמד פינתי בשתי קומות ממתכת בשחור מט."
+      }
+    },
+    {
+      id: "table-mariedamm",
+      category: "dining",
+      status: "available",
+      price: 500,
+      paid: 995,
+      images: ["images/table-mariedamm.jpg", "images/dining-set-home.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "listing", url: "https://www.ikea.com/ie/en/p/mariedamm-table-black-marble-effect-70492645/" },
+      title: { en: "MARIEDAMM round dining table", he: "שולחן אוכל עגול MARIEDAMM" },
+      size: { en: "105 cm across, 75 cm high", he: "קוטר 105 ס\"מ, גובה 75 ס\"מ" },
+      desc: {
+        en: "IKEA MARIEDAMM round dining table, 105 cm across and 75 cm high. Black marble-effect top on a sturdy black powder-coated steel base with crossed legs. Seats up to four and fits well in small spaces.",
+        he: "שולחן אוכל עגול MARIEDAMM מאיקאה, קוטר 105 ס\"מ וגובה 75 ס\"מ. פלטה במראה שיש שחור על בסיס פלדה שחור ויציב עם רגליים מוצלבות. מתאים לישיבה של עד ארבעה ומשתלב היטב בחללים קטנים."
+      }
+    },
+    {
+      id: "chairs-modo",
+      category: "dining",
+      status: "available",
+      price: 2000,
+      paid: 3164,
+      images: ["images/chairs-modo.jpg", "images/dining-set-home.jpg"],
+      store: { en: "Sheepy", he: "Sheepy" },
+      link: { kind: "listing", url: "https://sheepyby.com/product/%D7%9B%D7%99%D7%A1%D7%90-brook/?attribute_pa_wood-color=matte-black" },
+      title: { en: "4 Modo dining chairs, matte black", he: "4 כיסאות אוכל Modo, שחור מט" },
+      size: { en: "Set of 4, seat height 47 cm", he: "סט של 4, גובה מושב 47 ס\"מ" },
+      desc: {
+        en: "Set of four Modo dining chairs from Sheepy in matte black, made in Israel. Slim oven-painted metal legs, an oak veneer seat and a natural rattan backrest in a veneer frame. Each chair is 43 cm wide and 45 cm deep, with a 47 cm seat height and 84 cm to the top of the backrest. Sold as a set of four.",
+        he: "סט של ארבעה כיסאות פינת אוכל Modo מבית Sheepy בגוון שחור מט, תוצרת ישראל. רגלי מתכת דקות צבועות בתנור, מושב פורניר אלון ומשענת ראטן טבעי במסגרת פורניר. רוחב 43 ס\"מ, עומק 45 ס\"מ, גובה מושב 47 ס\"מ וגובה משענת 84 ס\"מ. נמכרים כסט של ארבעה."
       }
     },
     {
@@ -192,23 +238,116 @@ window.CATALOGUE = {
       title: { en: "VADHOLMA kitchen island", he: "אי למטבח VADHOLMA" },
       size: { en: "126 x 79 cm, 90 cm high", he: "126x79 ס\"מ, גובה 90 ס\"מ" },
       desc: {
-        en: "IKEA VADHOLMA kitchen island in black with a thick oak butcher-block top, 126 x 79 cm and 90 cm high. Open shelves underneath for storage and room to sit along one side. The bar stools in the photo are not included.",
-        he: "אי למטבח VADHOLMA מאיקאה בשחור עם משטח בוצ'ר עבה מעץ אלון, 126x79 ס\"מ וגובה 90 ס\"מ. מדפים פתוחים מתחת לאחסון ומקום ישיבה לאורך צד אחד. כיסאות הבר שבתמונה אינם כלולים."
+        en: "IKEA VADHOLMA kitchen island in black with a thick oak butcher-block top, 126 x 79 cm and 90 cm high. Open shelves underneath for storage and room to sit along one side. The bar stools in the photo are sold separately.",
+        he: "אי למטבח VADHOLMA מאיקאה בשחור עם משטח בוצ'ר עבה מעץ אלון, 126x79 ס\"מ וגובה 90 ס\"מ. מדפים פתוחים מתחת לאחסון ומקום ישיבה לאורך צד אחד. כיסאות הבר שבתמונה נמכרים בנפרד."
       }
     },
     {
-      id: "armchair-united-seats",
-      category: "living",
+      id: "bar-stools",
+      category: "dining",
+      status: "available",
+      price: 400,
+      images: ["images/bar-stools.jpg"],
+      store: { en: "Kaza", he: "קאזה" },
+      link: { kind: "store", url: "https://www.kaza.co.il/" },
+      title: { en: "2 bar stools, matte black", he: "2 כיסאות בר, שחור מט" },
+      size: { en: "Set of 2", he: "סט של 2" },
+      desc: {
+        en: "Pair of matte black bar stools from Kaza with a curved backrest and a footrest. The right height for a kitchen island.",
+        he: "זוג כיסאות בר בשחור מט מבית קאזה עם משענת גב מעוגלת ומשענת רגליים. בגובה שמתאים לאי מטבח."
+      }
+    },
+    {
+      id: "desk-keisar",
+      category: "bedroom",
+      status: "available",
+      price: 1000,
+      paid: 2199,
+      images: ["images/desk-keisar.jpg"],
+      store: { en: "HTZone", he: "HTZone" },
+      link: { kind: "listing", url: "https://www.htzone.co.il/item/92710/%D7%A9%D7%95%D7%9C%D7%97%D7%9F-%D7%97%D7%A9%D7%9E%D7%9C%D7%99-%D7%97%D7%93-%D7%9E%D7%A0%D7%95%D7%A2%D7%99---%D7%93%D7%92%D7%9D-%D7%A1%D7%99%D7%A0%D7%92%D7%9C-%D7%9E%D7%91%D7%99%D7%AA-KEISAR-%D7%A7%D7%99%D7%A1%D7%A8/" },
+      title: { en: "Keisar electric standing desk", he: "שולחן עמידה חשמלי קיסר" },
+      size: { en: "Height adjusts 65 to 130 cm", he: "גובה מתכוונן 65 עד 130 ס\"מ" },
+      desc: {
+        en: "Keisar electric sit-stand desk (single motor) from HTZone. Height adjusts from 65 to 130 cm at the push of a button, with four memory presets, a digital height display and a USB charging port. Sturdy metal legs, carries up to 70 kg. Oak-look top on a white frame, as in the photo. The monitor and lamp in the photo are sold separately.",
+        he: "שולחן עמידה חשמלי חד מנועי של קיסר (KEISAR), נרכש ב-HTZone. גובה מתכוונן בלחיצת כפתור מ-65 עד 130 ס\"מ, עם ארבעה זיכרונות גובה, צג דיגיטלי ושקע USB להטענה. רגלי מתכת יציבות, נושא עד 70 ק\"ג. פלטה במראה אלון על שלד לבן, כמו בתמונה. המסך והמנורה שבתמונה נמכרים בנפרד."
+      }
+    },
+    {
+      id: "bed-frame-organic",
+      category: "bedroom",
       status: "available",
       price: 500,
-      images: ["images/armchair-united-seats.jpg"],
-      store: { en: "United Seats", he: "יונייטד סיטס" },
-      link: { kind: "store", url: "https://united-seats.com/" },
-      title: { en: "Upholstered armchair, grey-green", he: "כורסה מרופדת, אפור-ירוק" },
-      size: { en: "Rounded armchair on black metal legs", he: "כורסה מעוגלת על רגלי מתכת שחורות" },
+      paid: 979,
+      images: ["images/bed-frame-organic.jpg", "images/bedroom-bed.jpg"],
+      store: { en: "Organic Bed", he: "Organic Bed" },
+      link: { kind: "listing", url: "https://organicbed.co.il/product/%D7%91%D7%A1%D7%99%D7%A1-%D7%9E%D7%99%D7%98%D7%94-%D7%A2%D7%9D-%D7%9E%D7%A1%D7%92%D7%A8%D7%AA-%D7%A7%D7%93%D7%9E%D7%99%D7%AA-%D7%95%D7%9E%D7%A9%D7%A2%D7%A0%D7%AA-%D7%92%D7%91-%D7%A0%D7%9E%D7%95%D7%9B/" },
+      title: { en: "Pine bed frame, 160 x 190", he: "בסיס מיטה מעץ אורן, 160x190" },
+      size: { en: "For a 160 x 190 cm mattress, 26 cm high", he: "למזרן 160x190 ס\"מ, גובה 26 ס\"מ" },
       desc: {
-        en: "Rounded armchair from United Seats in a textured grey-green fabric, on slim black metal legs. Compact and comfortable, good for a bedroom corner, a reading spot or as a desk chair.",
-        he: "כורסה מעוגלת מבית יונייטד סיטס בבד מרקם בגוון אפור-ירוק, על רגלי מתכת שחורות ודקות. קומפקטית ונוחה, מתאימה לפינת חדר שינה, לפינת קריאה או ככיסא לשולחן עבודה."
+        en: "Bed base from Organic Bed in 100% natural solid pine, for a 160 x 190 cm mattress. Low profile at 26 cm high, with a front frame that keeps the mattress in place and a low headboard, 80 cm high.",
+        he: "בסיס מיטה מבית Organic Bed מעץ אורן מלא 100% טבעי, למזרן 160x190 ס\"מ. בסיס נמוך בגובה 26 ס\"מ, עם מסגרת קדמית שמחזיקה את המזרן במקום ומשענת גב נמוכה בגובה 80 ס\"מ."
+      }
+    },
+    {
+      id: "mattress-cool-master",
+      category: "bedroom",
+      status: "available",
+      price: 3500,
+      paid: 5390,
+      images: ["images/mattress-cool-master.jpg", "images/bedroom-bed.jpg"],
+      store: { en: "Dr. Gav", he: "ד\"ר גב" },
+      link: { kind: "listing", url: "https://www.dr-gav.co.il/0328daa4" },
+      title: { en: "The Cool Master mattress, 160 x 190", he: "מזרן THE COOL MASTER, 160x190" },
+      size: { en: "160 x 190 cm, 30 cm thick, barely used", he: "160x190 ס\"מ, עובי 30 ס\"מ, כמעט לא בשימוש" },
+      desc: {
+        en: "Barely used, bought in September. Dr. Gav The Cool Master double mattress, 160 x 190 cm and 30 cm thick. Pocket springs with seven comfort zones, a Eurotop layer of gel latex and cooling visco foam, and an anti-allergenic cover with a cooling effect. Medium firmness.",
+        he: "כמעט לא בשימוש, נקנה בספטמבר. מזרן זוגי THE COOL MASTER של ד\"ר גב, 160x190 ס\"מ ובעובי 30 ס\"מ. מערכת קפיצים מבודדים עם 7 אזורי נוחות, שכבת יורוטופ מלטקס ג'ל וויסקו COOL, ובד עליון אנטי אלרגני עם אפקט קירור. דרגת קושי בינונית."
+      }
+    },
+    {
+      id: "nightstands",
+      category: "bedroom",
+      status: "available",
+      price: 200,
+      images: ["images/nightstands.jpg", "images/bedroom-nightstands.jpg"],
+      store: null,
+      link: null,
+      title: { en: "2 nightstands, oak and white", he: "2 שידות לילה, אלון ולבן" },
+      size: { en: "Set of 2", he: "סט של 2" },
+      desc: {
+        en: "Pair of oak nightstands, each with two white drawers and tapered wooden legs.",
+        he: "זוג שידות לילה מעץ אלון, בכל אחת שתי מגירות לבנות ורגלי עץ מחודדות."
+      }
+    },
+    {
+      id: "office-chair",
+      category: "bedroom",
+      status: "available",
+      price: 200,
+      images: ["images/office-chair.jpg"],
+      store: { en: "Waxman", he: "וקסמן" },
+      link: null,
+      title: { en: "Mesh office chair, black", he: "כיסא משרדי עם גב רשת, שחור" },
+      size: { en: "Mesh back, on wheels", he: "גב רשת, על גלגלים" },
+      desc: {
+        en: "Office chair with a mesh back, padded seat, adjustable armrests and a chrome base on wheels. Bought at Waxman.",
+        he: "כיסא משרדי עם גב רשת, מושב מרופד, ידיות מתכווננות ובסיס כרום על גלגלים. נקנה בווקסמן."
+      }
+    },
+    {
+      id: "drawers-white",
+      category: "bedroom",
+      status: "available",
+      price: 150,
+      images: ["images/drawers-white.jpg"],
+      store: null,
+      link: null,
+      title: { en: "White 3-drawer unit", he: "יחידת 3 מגירות לבנה" },
+      size: { en: "Three drawers", he: "שלוש מגירות" },
+      desc: {
+        en: "Compact white drawer unit with three deep drawers and cut-out handles. Fits beside a desk.",
+        he: "יחידת מגירות לבנה וקומפקטית עם שלוש מגירות עמוקות וידיות שקועות. מתאימה לצד שולחן עבודה."
       }
     },
     {
@@ -251,56 +390,11 @@ window.CATALOGUE = {
       images: ["images/tv-samsung.jpg"],
       store: null,
       link: null,
-      title: { en: "Samsung TV", he: "טלוויזיה Samsung" },
-      size: { en: "Screen size and model on request", he: "גודל מסך ודגם לפי בקשה" },
+      title: { en: "Samsung 43-inch TV", he: "טלוויזיה Samsung 43 אינץ'" },
+      size: { en: "43 inch, wall mount included", he: "43 אינץ', כולל מתקן תלייה" },
       desc: {
-        en: "Samsung flat-screen TV, currently mounted on the wall. Ask for the screen size and model.",
-        he: "טלוויזיה שטוחה של Samsung, כרגע תלויה על הקיר. גודל המסך והדגם לפי בקשה."
-      }
-    },
-    {
-      id: "shelf-bamboo",
-      category: "outdoor",
-      status: "available",
-      price: 100,
-      images: ["images/shelf-bamboo.jpg"],
-      store: null,
-      link: null,
-      title: { en: "Bamboo shelf unit", he: "כוננית במבוק" },
-      size: { en: "4 shelves", he: "4 מדפים" },
-      desc: {
-        en: "Narrow shelf unit with a bamboo frame and four white slatted shelves. Works well in a bathroom for towels and toiletries, or anywhere that needs slim storage.",
-        he: "כוננית צרה עם מסגרת במבוק וארבעה מדפי שלבים לבנים. מתאימה לחדר אמבטיה למגבות ולמוצרי טיפוח, או לכל מקום שצריך בו אחסון צר."
-      }
-    },
-    {
-      id: "lamp-fado",
-      category: "lighting",
-      status: "available",
-      price: 50,
-      images: ["images/lamp-fado.jpg"],
-      store: { en: "IKEA", he: "איקאה" },
-      link: { kind: "store", url: "https://www.ikea.com/il/he/" },
-      title: { en: "FADO glass globe table lamp", he: "מנורת שולחן כדור זכוכית FADO" },
-      size: { en: "25 cm glass globe", he: "כדור זכוכית בקוטר 25 ס\"מ" },
-      desc: {
-        en: "IKEA FADO table lamp, 25 cm: a globe of grey-tinted clear glass on a black base. Gives soft, cosy mood lighting on a shelf or a sideboard.",
-        he: "מנורת שולחן FADO מאיקאה, 25 ס\"מ: כדור זכוכית שקופה בגוון אפור על בסיס שחור. נותנת תאורת אווירה רכה ונעימה על מדף או שידה."
-      }
-    },
-    {
-      id: "tray-table-gladom",
-      category: "living",
-      status: "available",
-      price: 25,
-      images: ["images/tray-table-gladom.jpg"],
-      store: { en: "IKEA", he: "איקאה" },
-      link: { kind: "listing", url: "https://www.ikea.com/ie/en/p/gladom-tray-table-black-50411990" },
-      title: { en: "GLADOM tray side table, black", he: "שולחן צד עם מגש GLADOM, שחור" },
-      size: { en: "45 cm across, 53 cm high", he: "קוטר 45 ס\"מ, גובה 53 ס\"מ" },
-      desc: {
-        en: "IKEA GLADOM side table in black steel, 45 cm across and 53 cm high. The round tray top lifts off for serving. Light and easy to move, good as a bedside or plant table.",
-        he: "שולחן צד GLADOM מאיקאה מפלדה שחורה, קוטר 45 ס\"מ וגובה 53 ס\"מ. המגש העגול העליון נשלף ומשמש להגשה. קל ונוח להזזה, מתאים כשולחן צד למיטה או לעציץ."
+        en: "Samsung 43-inch flat-screen TV, currently mounted on the wall. The wall mount is included.",
+        he: "טלוויזיה שטוחה Samsung בגודל 43 אינץ', כרגע תלויה על הקיר. מתקן התלייה לקיר כלול."
       }
     },
     {
@@ -351,35 +445,860 @@ window.CATALOGUE = {
       }
     },
     {
-      id: "bed-frame-organic",
-      category: "bedroom",
+      id: "fridge-electra",
+      category: "appliances",
       status: "available",
-      price: 500,
-      paid: 979,
-      images: ["images/bed-frame-organic.jpg"],
-      store: { en: "Organic Bed", he: "Organic Bed" },
-      link: { kind: "listing", url: "https://organicbed.co.il/product/%D7%91%D7%A1%D7%99%D7%A1-%D7%9E%D7%99%D7%98%D7%94-%D7%A2%D7%9D-%D7%9E%D7%A1%D7%92%D7%A8%D7%AA-%D7%A7%D7%93%D7%9E%D7%99%D7%AA-%D7%95%D7%9E%D7%A9%D7%A2%D7%A0%D7%AA-%D7%92%D7%91-%D7%A0%D7%9E%D7%95%D7%9B/" },
-      title: { en: "Pine bed frame, 160 x 190", he: "בסיס מיטה מעץ אורן, 160x190" },
-      size: { en: "For a 160 x 190 cm mattress, 26 cm high", he: "למזרן 160x190 ס\"מ, גובה 26 ס\"מ" },
+      price: 1200,
+      images: ["images/fridge-electra.jpg", "images/fridge-electra-open.jpg"],
+      store: { en: "Electra", he: "אלקטרה" },
+      link: null,
+      title: { en: "Electra fridge with top freezer, black glass", he: "מקרר Electra עם מקפיא עליון, זכוכית שחורה" },
+      size: { en: "Top freezer, No Frost", he: "מקפיא עליון, No Frost" },
       desc: {
-        en: "Bed base from Organic Bed in 100% natural solid pine, for a 160 x 190 cm mattress. Low profile at 26 cm high, with a front frame that keeps the mattress in place and a low headboard, 80 cm high.",
-        he: "בסיס מיטה מבית Organic Bed מעץ אורן מלא 100% טבעי, למזרן 160x190 ס\"מ. בסיס נמוך בגובה 26 ס\"מ, עם מסגרת קדמית שמחזיקה את המזרן במקום ומשענת גב נמוכה בגובה 80 ס\"מ."
+        en: "No Frost fridge with a top freezer, black glass doors and a touch display on the door.",
+        he: "מקרר No Frost עם מקפיא עליון, דלתות זכוכית שחורה ותצוגת מגע על הדלת."
       }
     },
     {
-      id: "mattress-cool-master",
-      category: "bedroom",
+      id: "monitor-dell",
+      category: "appliances",
       status: "available",
-      price: 3500,
-      paid: 5390,
-      images: ["images/mattress-cool-master.jpg"],
-      store: { en: "Dr. Gav", he: "ד\"ר גב" },
-      link: { kind: "listing", url: "https://www.dr-gav.co.il/0328daa4" },
-      title: { en: "The Cool Master mattress, 160 x 190", he: "מזרן THE COOL MASTER, 160x190" },
-      size: { en: "160 x 190 cm, 30 cm thick, barely used", he: "160x190 ס\"מ, עובי 30 ס\"מ, כמעט לא בשימוש" },
+      price: 500,
+      images: ["images/monitor-dell.jpg"],
+      store: { en: "Dell", he: "Dell" },
+      link: null,
+      title: { en: "Dell 27-inch monitor with USB-C", he: "מסך Dell 27 אינץ' עם USB-C" },
+      size: { en: "27 inch, USB-C charging", he: "27 אינץ', טעינת USB-C" },
       desc: {
-        en: "Barely used, bought in September. Dr. Gav The Cool Master double mattress, 160 x 190 cm and 30 cm thick. Pocket springs with seven comfort zones, a Eurotop layer of gel latex and cooling visco foam, and an anti-allergenic cover with a cooling effect. Medium firmness.",
-        he: "כמעט לא בשימוש, נקנה בספטמבר. מזרן זוגי THE COOL MASTER של ד\"ר גב, 160x190 ס\"מ ובעובי 30 ס\"מ. מערכת קפיצים מבודדים עם 7 אזורי נוחות, שכבת יורוטופ מלטקס ג'ל וויסקו COOL, ובד עליון אנטי אלרגני עם אפקט קירור. דרגת קושי בינונית."
+        en: "Dell 27-inch monitor with USB-C charging, slim bezels and a height-adjustable stand.",
+        he: "מסך Dell בגודל 27 אינץ' עם טעינת USB-C, מסגרת דקה ומעמד מתכוונן לגובה."
+      }
+    },
+    {
+      id: "hob-normande",
+      category: "appliances",
+      status: "available",
+      price: 150,
+      images: ["images/hob-normande.jpg"],
+      store: { en: "Normande", he: "נורמנדה" },
+      link: null,
+      title: { en: "Normande double countertop hob", he: "כיריים שולחניות כפולות Normande" },
+      size: { en: "Two cooking zones", he: "שני אזורי בישול" },
+      desc: {
+        en: "Two-zone countertop hob in black glass with touch controls. Plugs into a regular socket.",
+        he: "כיריים שולחניות עם שני אזורי בישול, זכוכית שחורה ופקדי מגע. מתחברות לשקע רגיל."
+      }
+    },
+    {
+      id: "vacuum-xiaomi",
+      category: "appliances",
+      status: "available",
+      price: 150,
+      images: ["images/vacuum-xiaomi.jpg"],
+      store: { en: "Xiaomi", he: "שיאומי" },
+      link: null,
+      title: { en: "Xiaomi cordless stick vacuum", he: "שואב אבק אלחוטי Xiaomi" },
+      size: { en: "Cordless, with wall dock", he: "אלחוטי, עם מתקן לקיר" },
+      desc: {
+        en: "Cordless stick vacuum with a wall dock. Used, in good working order.",
+        he: "שואב אבק אלחוטי עם מתקן תלייה לקיר. משומש, במצב עבודה טוב."
+      }
+    },
+    {
+      id: "heater-westin",
+      category: "appliances",
+      status: "available",
+      price: 150,
+      images: ["images/heater-westin.jpg"],
+      store: { en: "Home Center", he: "הום סנטר" },
+      link: null,
+      title: { en: "Westin tower heater", he: "מפזר חום עמוד Westin" },
+      size: { en: "Tower heater, touch controls", he: "מפזר חום עמוד, פקדי מגע" },
+      desc: {
+        en: "Westin ceramic tower heater with touch controls. Compact and quick to warm a room. Bought at Home Center.",
+        he: "מפזר חום קרמי Westin בצורת עמוד עם פקדי מגע. קומפקטי ומחמם חדר במהירות. נקנה בהום סנטר."
+      }
+    },
+    {
+      id: "sodastream",
+      category: "appliances",
+      status: "available",
+      price: 100,
+      images: ["images/sodastream.jpg"],
+      store: { en: "SodaStream", he: "סודהסטרים" },
+      link: null,
+      title: { en: "SodaStream sparkling water maker, black", he: "מכשיר סודה SodaStream, שחור" },
+      size: { en: "With bottle and gas cylinder", he: "כולל בקבוק ובלון גז" },
+      desc: {
+        en: "Black SodaStream sparkling water maker. Works without electricity. Comes with a bottle and a partly used gas cylinder.",
+        he: "מכשיר סודה SodaStream בצבע שחור. עובד ללא חשמל. כולל בקבוק ובלון גז בשימוש חלקי."
+      }
+    },
+    {
+      id: "microwave-electra",
+      category: "appliances",
+      status: "available",
+      price: 100,
+      images: ["images/microwave-electra.jpg"],
+      store: { en: "Electra", he: "אלקטרה" },
+      link: null,
+      title: { en: "Electra microwave", he: "מיקרוגל Electra" },
+      size: { en: "Two dials", he: "שני כפתורים" },
+      desc: {
+        en: "Compact microwave with two mechanical dials for power and time.",
+        he: "מיקרוגל קומפקטי עם שני כפתורים מכניים לעוצמה ולזמן."
+      }
+    },
+    {
+      id: "kettle-kitchenchef",
+      category: "appliances",
+      status: "available",
+      price: 50,
+      images: ["images/kettle-kitchenchef.jpg"],
+      store: { en: "KitchenChef", he: "KitchenChef" },
+      link: null,
+      title: { en: "KitchenChef glass kettle, 1.8 L", he: "קומקום זכוכית KitchenChef, 1.8 ליטר" },
+      size: { en: "1.8 litres", he: "1.8 ליטר" },
+      desc: {
+        en: "Electric kettle in glass and stainless steel, 1.8 litres.",
+        he: "קומקום חשמלי מזכוכית ונירוסטה, 1.8 ליטר."
+      }
+    },
+    {
+      id: "steam-iron",
+      category: "appliances",
+      status: "available",
+      price: 50,
+      images: ["images/steam-iron.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Russell Hobbs steam iron", he: "מגהץ אדים Russell Hobbs" },
+      size: { en: "Steam, spray and steam boost", he: "אדים, התזה ומכת אדים" },
+      desc: {
+        en: "Steam iron with a water spray and a steam boost.",
+        he: "מגהץ אדים עם התזת מים ומכת אדים."
+      }
+    },
+    {
+      id: "lamp-meshi",
+      category: "lighting",
+      status: "available",
+      price: 150,
+      paid: 363.5,
+      images: ["images/lamp-meshi.jpg"],
+      store: { en: "Machsanei Teura", he: "מחסני תאורה" },
+      link: { kind: "store", url: "https://www.lighting.co.il/" },
+      title: { en: "Meshi floor lamp", he: "מנורת עמידה משי" },
+      size: { en: "Three globe lights", he: "שלושה גופי תאורה" },
+      desc: {
+        en: "Meshi floor lamp from Machsanei Teura: a slim gold-tone stem with three round globe lights. Gives a warm glow in a living room or a reading corner.",
+        he: "מנורת עמידה משי ממחסני תאורה: מוט דק בגוון זהב עם שלושה גופי תאורה עגולים. נותנת אור חמים לסלון או לפינת קריאה."
+      }
+    },
+    {
+      id: "lamp-fado",
+      category: "lighting",
+      status: "available",
+      price: 50,
+      images: ["images/lamp-fado.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "store", url: "https://www.ikea.com/il/he/" },
+      title: { en: "FADO glass globe table lamp", he: "מנורת שולחן כדור זכוכית FADO" },
+      size: { en: "25 cm glass globe", he: "כדור זכוכית בקוטר 25 ס\"מ" },
+      desc: {
+        en: "IKEA FADO table lamp, 25 cm: a globe of grey-tinted clear glass on a black base. Gives soft, cosy mood lighting on a shelf or a sideboard.",
+        he: "מנורת שולחן FADO מאיקאה, 25 ס\"מ: כדור זכוכית שקופה בגוון אפור על בסיס שחור. נותנת תאורת אווירה רכה ונעימה על מדף או שידה."
+      }
+    },
+    {
+      id: "bedside-lamps",
+      category: "lighting",
+      status: "available",
+      price: 200,
+      images: ["images/bedside-lamps.jpg", "images/bedroom-nightstands.jpg"],
+      store: null,
+      link: null,
+      title: { en: "2 bedside lamps, black and brass", he: "2 מנורות לילה, שחור ופליז" },
+      size: { en: "Set of 2", he: "סט של 2" },
+      desc: {
+        en: "Pair of adjustable table lamps with a matte black shade, brass details and a white marble base.",
+        he: "זוג מנורות שולחן מתכווננות עם אהיל שחור מט, פרטי פליז ובסיס שיש לבן."
+      }
+    },
+    {
+      id: "floor-lamp-dome",
+      category: "lighting",
+      status: "available",
+      price: 150,
+      images: ["images/floor-lamp-dome.jpg"],
+      store: { en: "Machsanei Teura", he: "מחסני תאורה" },
+      link: { kind: "store", url: "https://www.lighting.co.il/" },
+      title: { en: "Brass floor lamp with black dome shade", he: "מנורת עמידה בגוון פליז עם אהיל כיפה שחור" },
+      size: { en: "Floor lamp", he: "מנורת עמידה" },
+      desc: {
+        en: "Slim floor lamp in a brushed brass finish with a matte black dome shade. Gives a warm, downward light. Bought at Machsanei Teura.",
+        he: "מנורת עמידה דקה בגימור פליז מוברש עם אהיל כיפה בשחור מט. נותנת אור חם כלפי מטה. נקנה במחסני תאורה."
+      }
+    },
+    {
+      id: "lamp-mushroom",
+      category: "lighting",
+      status: "available",
+      price: 100,
+      images: ["images/lamp-mushroom.jpg"],
+      store: { en: "Machsanei Teura", he: "מחסני תאורה" },
+      link: { kind: "store", url: "https://www.lighting.co.il/" },
+      title: { en: "Brass table lamp with black dome shade", he: "מנורת שולחן בגוון פליז עם אהיל כיפה שחור" },
+      size: { en: "Table lamp, pull-chain switch", he: "מנורת שולחן, מתג שרשרת" },
+      desc: {
+        en: "Small table lamp with a brushed brass base, a matte black dome shade and a pull-chain switch. Bought at Machsanei Teura.",
+        he: "מנורת שולחן קטנה עם בסיס פליז מוברש, אהיל כיפה בשחור מט ומתג שרשרת. נקנה במחסני תאורה."
+      }
+    },
+    {
+      id: "garden-set-tarno",
+      category: "outdoor",
+      status: "available",
+      price: 150,
+      paid: 395,
+      images: ["images/garden-set-tarno.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "listing", url: "https://www.ikea.com/il/he/p/taernoe-table-2-chairs-outdoor-black-light-brown-stained-s69898415/" },
+      title: { en: "TÄRNÖ balcony table and 2 chairs", he: "שולחן ושני כיסאות למרפסת TÄRNÖ" },
+      size: { en: "Table and 2 chairs, all fold flat", he: "שולחן ושני כיסאות, הכול מתקפל" },
+      desc: {
+        en: "IKEA TÄRNÖ outdoor set: one table and two chairs in black steel with light brown stained acacia wood. Everything folds flat, so it is ideal for a balcony or a small garden corner.",
+        he: "סט TÄRNÖ מאיקאה למרפסת או לגינה: שולחן ושני כיסאות מפלדה שחורה ועץ שיטה בגוון חום בהיר. הכול מתקפל ונשמר בקלות, מושלם למרפסת או לפינה קטנה בגינה."
+      }
+    },
+    {
+      id: "shelf-bamboo",
+      category: "outdoor",
+      status: "available",
+      price: 100,
+      images: ["images/shelf-bamboo.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Bamboo shelf unit", he: "כוננית במבוק" },
+      size: { en: "4 shelves", he: "4 מדפים" },
+      desc: {
+        en: "Narrow shelf unit with a bamboo frame and four white slatted shelves. Works well in a bathroom for towels and toiletries, or anywhere that needs slim storage.",
+        he: "כוננית צרה עם מסגרת במבוק וארבעה מדפי שלבים לבנים. מתאימה לחדר אמבטיה למגבות ולמוצרי טיפוח, או לכל מקום שצריך בו אחסון צר."
+      }
+    },
+    {
+      id: "outdoor-sofa-set",
+      category: "outdoor",
+      status: "available",
+      price: 500,
+      images: ["images/outdoor-sofa-set.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Outdoor corner sofa with 2 tables", he: "ספה פינתית למרפסת עם 2 שולחנות" },
+      size: { en: "Sofa, cushions and 2 tables", he: "ספה, כריות ו-2 שולחנות" },
+      desc: {
+        en: "L-shaped outdoor sofa with a dark grey frame and light grey seat and back cushions. Comes with two matching slatted tables, one low and one tall, that nest together.",
+        he: "ספה פינתית למרפסת עם שלד אפור כהה וכריות מושב וגב באפור בהיר. כולל שני שולחנות תואמים, נמוך וגבוה, שנכנסים אחד מתחת לשני."
+      }
+    },
+    {
+      id: "patio-umbrella",
+      category: "outdoor",
+      status: "available",
+      price: 150,
+      images: ["images/patio-umbrella.jpg"],
+      store: { en: "Ace", he: "אייס" },
+      link: null,
+      title: { en: "Patio umbrella with base", he: "שמשייה למרפסת עם בסיס" },
+      size: { en: "Base included", he: "כולל בסיס" },
+      desc: {
+        en: "Dark grey patio umbrella with a crank handle. Weighted base included. Bought at Ace.",
+        he: "שמשייה אפורה כהה למרפסת עם ידית פתיחה. כולל בסיס כבד. נקנה באייס."
+      }
+    },
+    {
+      id: "bath-cabinet",
+      category: "outdoor",
+      status: "available",
+      price: 150,
+      images: ["images/bath-cabinet.jpg", "images/bath-cabinet-open.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "store", url: "https://www.ikea.com/il/he/" },
+      title: { en: "Tall bathroom cabinet with mirror door", he: "ארון אמבטיה גבוה עם דלת מראה" },
+      size: { en: "Mirror door, shelves inside", he: "דלת מראה, מדפים בפנים" },
+      desc: {
+        en: "Slim white high cabinet with a full-length mirror door and shelves inside. Contents not included. Bought at IKEA.",
+        he: "ארון גבוה וצר בלבן עם דלת מראה לכל הגובה ומדפים בפנים. התכולה אינה כלולה. נקנה באיקאה."
+      }
+    },
+    {
+      id: "laundry-basket",
+      category: "outdoor",
+      status: "available",
+      price: 50,
+      images: ["images/laundry-basket.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "store", url: "https://www.ikea.com/il/he/" },
+      title: { en: "BRANÄS rattan laundry basket with lid", he: "סל כביסה מראטן עם מכסה BRANÄS" },
+      size: { en: "Lid and fabric liner", he: "מכסה ובטנת בד" },
+      desc: {
+        en: "IKEA BRANÄS laundry basket in woven rattan with a lid and a removable fabric liner.",
+        he: "סל כביסה BRANÄS מאיקאה, קלוע מראטן, עם מכסה ובטנת בד נשלפת."
+      }
+    },
+    {
+      id: "drying-rack",
+      category: "outdoor",
+      status: "available",
+      price: 20,
+      images: ["images/drying-rack.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Folding drying rack, white", he: "מתקן ייבוש כביסה מתקפל, לבן" },
+      size: { en: "Folds flat", he: "מתקפל" },
+      desc: {
+        en: "Lightweight white drying rack that folds flat for storage.",
+        he: "מתקן ייבוש לבן וקל שמתקפל לאחסון שטוח."
+      }
+    },
+    {
+      id: "pots-soltam",
+      category: "kitchenware",
+      status: "available",
+      price: 150,
+      images: ["images/pots-soltam.jpg"],
+      store: { en: "Soltam", he: "סולתם" },
+      link: null,
+      title: { en: "2 Soltam pots with glass lids", he: "2 סירי Soltam עם מכסי זכוכית" },
+      size: { en: "2 pots with lids", he: "2 סירים עם מכסים" },
+      desc: {
+        en: "Large and medium pot with a non-stick coating, stainless steel handles and glass lids.",
+        he: "סיר גדול וסיר בינוני עם ציפוי נון-סטיק, ידיות נירוסטה ומכסי זכוכית."
+      }
+    },
+    {
+      id: "dinner-set",
+      category: "kitchenware",
+      status: "available",
+      price: 150,
+      images: ["images/dinner-set.jpg"],
+      store: { en: "Fox Home", he: "פוקס הום" },
+      link: null,
+      title: { en: "Dinnerware set for 4, 12 pieces", he: "סט כלי אוכל ל-4 סועדים, 12 חלקים" },
+      size: { en: "12 pieces", he: "12 חלקים" },
+      desc: {
+        en: "Four dinner plates, four side plates and four bowls in matte speckled cream stoneware. Bought at Fox Home.",
+        he: "ארבע צלחות עיקריות, ארבע צלחות קטנות וארבע קערות מקרמיקה בגוון שמנת מט מנוקד. נקנה בפוקס הום."
+      }
+    },
+    {
+      id: "cutlery",
+      category: "kitchenware",
+      status: "available",
+      price: 100,
+      images: ["images/cutlery.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "store", url: "https://www.ikea.com/il/he/" },
+      title: { en: "Stainless steel cutlery set", he: "סט סכו\"ם מנירוסטה" },
+      size: { en: "Knives, forks, spoons, teaspoons and steak knives", he: "סכינים, מזלגות, כפות, כפיות וסכיני סטייק" },
+      desc: {
+        en: "Knives, forks, tablespoons and teaspoons in a matching modern design, plus steak knives with black handles. Bought at IKEA.",
+        he: "סכינים, מזלגות, כפות וכפיות בעיצוב מודרני תואם, ובנוסף סכיני סטייק עם ידית שחורה. נקנה באיקאה."
+      }
+    },
+    {
+      id: "knives-soltam",
+      category: "kitchenware",
+      status: "available",
+      price: 100,
+      images: ["images/knives-soltam.jpg"],
+      store: { en: "Soltam", he: "סולתם" },
+      link: null,
+      title: { en: "3 Soltam kitchen knives", he: "3 סכיני מטבח Soltam" },
+      size: { en: "3 knives", he: "3 סכינים" },
+      desc: {
+        en: "Santoku, utility knife and paring knife in German steel, each made from one piece of steel with a textured handle. The magnetic strip in the photo is not included.",
+        he: "סכין סנטוקו, סכין עזר וסכין קילוף מפלדה גרמנית, כל אחת מיקשה אחת עם ידית מחוספסת. הפס המגנטי שבתמונה אינו כלול."
+      }
+    },
+    {
+      id: "pans-soltam",
+      category: "kitchenware",
+      status: "available",
+      price: 100,
+      images: ["images/pans-soltam.jpg"],
+      store: { en: "Soltam", he: "סולתם" },
+      link: null,
+      title: { en: "2 Soltam non-stick frying pans", he: "2 מחבתות נון-סטיק Soltam" },
+      size: { en: "2 pans", he: "2 מחבתות" },
+      desc: {
+        en: "Two frying pans, large and medium, with a granite-look non-stick coating and stainless steel handles.",
+        he: "שתי מחבתות, גדולה ובינונית, עם ציפוי נון-סטיק במראה גרניט וידיות נירוסטה."
+      }
+    },
+    {
+      id: "utensils-soltam",
+      category: "kitchenware",
+      status: "available",
+      price: 60,
+      images: ["images/utensils-soltam.jpg"],
+      store: { en: "Soltam", he: "סולתם" },
+      link: null,
+      title: { en: "4 Soltam stainless steel utensils", he: "4 כלי בישול והגשה מנירוסטה Soltam" },
+      size: { en: "4 pieces", he: "4 חלקים" },
+      desc: {
+        en: "Slotted spoon, slotted turner, serving spoon and ladle, all in stainless steel with a hanging loop.",
+        he: "כף מחוררת, כף הפיכה מחוררת, כף הגשה ומצקת, כולם מנירוסטה עם חור לתלייה."
+      }
+    },
+    {
+      id: "wine-glasses",
+      category: "kitchenware",
+      status: "available",
+      price: 50,
+      images: ["images/wine-glasses.jpg"],
+      store: { en: "Fox Home", he: "פוקס הום" },
+      link: null,
+      title: { en: "6 wine glasses", he: "6 כוסות יין" },
+      size: { en: "Set of 6", he: "סט של 6" },
+      desc: {
+        en: "Set of six large stemmed wine glasses in clear glass. Bought at Fox Home.",
+        he: "סט של שש כוסות יין גדולות על רגל, מזכוכית שקופה. נקנה בפוקס הום."
+      }
+    },
+    {
+      id: "glass-mugs",
+      category: "kitchenware",
+      status: "available",
+      price: 50,
+      images: ["images/glass-mugs.jpg"],
+      store: { en: "Fox Home", he: "פוקס הום" },
+      link: null,
+      title: { en: "6 glass mugs", he: "6 ספלי זכוכית" },
+      size: { en: "Set of 6", he: "סט של 6" },
+      desc: {
+        en: "Set of six clear glass mugs with a handle, for tea or coffee. Bought at Fox Home.",
+        he: "סט של שישה ספלי זכוכית שקופים עם ידית, לתה או לקפה. נקנה בפוקס הום."
+      }
+    },
+    {
+      id: "cups-white",
+      category: "kitchenware",
+      status: "available",
+      price: 50,
+      images: ["images/cups-white.jpg"],
+      store: null,
+      link: null,
+      title: { en: "2 ceramic cups, white", he: "2 כוסות קרמיקה, לבן" },
+      size: { en: "Set of 2", he: "סט של 2" },
+      desc: {
+        en: "Pair of handle-free stoneware cups with a speckled white glaze and a raw clay base.",
+        he: "זוג כוסות קרמיקה ללא ידית בזיגוג לבן מנוקד עם תחתית חשופה."
+      }
+    },
+    {
+      id: "cups-mint",
+      category: "kitchenware",
+      status: "available",
+      price: 50,
+      images: ["images/cups-mint.jpg"],
+      store: null,
+      link: null,
+      title: { en: "2 ceramic cups, mint", he: "2 כוסות קרמיקה, מנטה" },
+      size: { en: "Set of 2", he: "סט של 2" },
+      desc: {
+        en: "Pair of handle-free stoneware cups with a pale mint glaze and a raw clay base.",
+        he: "זוג כוסות קרמיקה ללא ידית בזיגוג מנטה בהיר עם תחתית חשופה."
+      }
+    },
+    {
+      id: "glasses-whisky",
+      category: "kitchenware",
+      status: "available",
+      price: 50,
+      images: ["images/glasses-whisky.jpg"],
+      store: null,
+      link: null,
+      title: { en: "2 whisky glasses", he: "2 כוסות ויסקי" },
+      size: { en: "Set of 2", he: "סט של 2" },
+      desc: {
+        en: "Pair of heavy glass tumblers with a faceted design.",
+        he: "זוג כוסות ויסקי כבדות מזכוכית בעיצוב מצולע."
+      }
+    },
+    {
+      id: "kitchen-tools",
+      category: "kitchenware",
+      status: "available",
+      price: 50,
+      images: ["images/kitchen-tools.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Kitchen tools bundle, 9 pieces", he: "חבילת כלי מטבח, 9 חלקים" },
+      size: { en: "9 pieces", he: "9 חלקים" },
+      desc: {
+        en: "Tongs, garlic press, milk frother, can opener, corkscrew, potato masher, peeler, silicone spatula and lemon squeezer.",
+        he: "מלקחיים, כותש שום, מקציף חלב, פותחן קופסאות, חולץ פקקים, מועך פירה, קולפן, מרית סיליקון ומסחטת לימון."
+      }
+    },
+    {
+      id: "baking-dishes",
+      category: "kitchenware",
+      status: "available",
+      price: 50,
+      images: ["images/baking-dishes.jpg"],
+      store: { en: "Golf & Co", he: "גולף אנד קו" },
+      link: null,
+      title: { en: "2 white ceramic baking dishes", he: "2 תבניות אפייה מקרמיקה לבנה" },
+      size: { en: "2 dishes", he: "2 תבניות" },
+      desc: {
+        en: "Two rectangular oven dishes with handles, large and medium, that stack. Bought at Golf & Co.",
+        he: "שתי תבניות מלבניות לתנור עם ידיות, גדולה ובינונית, שנכנסות זו בזו. נקנה בגולף אנד קו."
+      }
+    },
+    {
+      id: "bowls-small",
+      category: "kitchenware",
+      status: "available",
+      price: 50,
+      images: ["images/bowls-small.jpg"],
+      store: null,
+      link: null,
+      title: { en: "4 small ceramic bowls", he: "4 קערות קרמיקה קטנות" },
+      size: { en: "Set of 4", he: "סט של 4" },
+      desc: {
+        en: "Four small stoneware bowls, each with a different glaze in green, black, grey and brown tones.",
+        he: "ארבע קערות קרמיקה קטנות, כל אחת בזיגוג אחר בגווני ירוק, שחור, אפור וחום."
+      }
+    },
+    {
+      id: "boards-soltam",
+      category: "kitchenware",
+      status: "available",
+      price: 40,
+      images: ["images/boards-soltam.jpg"],
+      store: { en: "Soltam", he: "סולתם" },
+      link: null,
+      title: { en: "2 Soltam bamboo cutting boards", he: "2 קרשי חיתוך מבמבוק Soltam" },
+      size: { en: "2 boards", he: "2 קרשים" },
+      desc: {
+        en: "Two bamboo cutting boards, large and medium.",
+        he: "שני קרשי חיתוך מבמבוק, גדול ובינוני."
+      }
+    },
+    {
+      id: "glass-tumblers",
+      category: "kitchenware",
+      status: "available",
+      price: 40,
+      images: ["images/glass-tumblers.jpg"],
+      store: { en: "Fox Home", he: "פוקס הום" },
+      link: null,
+      title: { en: "6 glass tumblers", he: "6 כוסות זכוכית" },
+      size: { en: "Set of 6", he: "סט של 6" },
+      desc: {
+        en: "Set of six thin clear glass tumblers for water or wine. Bought at Fox Home.",
+        he: "סט של שש כוסות זכוכית דקות ושקופות למים או ליין. נקנה בפוקס הום."
+      }
+    },
+    {
+      id: "colander",
+      category: "kitchenware",
+      status: "available",
+      price: 25,
+      images: ["images/colander.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "store", url: "https://www.ikea.com/il/he/" },
+      title: { en: "Cream enamel colander", he: "מסננת אמייל בצבע שמנת" },
+      size: { en: "Enamel, on a foot", he: "אמייל, על רגל" },
+      desc: {
+        en: "Footed enamel colander in cream with a dark rim and two handles. Bought at IKEA.",
+        he: "מסננת אמייל על רגל, בצבע שמנת עם שוליים כהים ושתי ידיות. נקנה באיקאה."
+      }
+    },
+    {
+      id: "pan-granite",
+      category: "kitchenware",
+      status: "available",
+      price: 25,
+      images: ["images/pan-granite.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Granite-coated frying pan", he: "מחבת בציפוי גרניט" },
+      size: { en: "Non-stick", he: "נון-סטיק" },
+      desc: {
+        en: "Grey non-stick frying pan with a stone-look coating and a black handle.",
+        he: "מחבת נון-סטיק אפורה בציפוי במראה אבן עם ידית שחורה."
+      }
+    },
+    {
+      id: "bowls-nesting",
+      category: "kitchenware",
+      status: "available",
+      price: 25,
+      images: ["images/bowls-nesting.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "store", url: "https://www.ikea.com/il/he/" },
+      title: { en: "5 nesting mixing bowls with lids", he: "5 קערות ערבוב עם מכסים" },
+      size: { en: "5 bowls, 5 lids", he: "5 קערות, 5 מכסים" },
+      desc: {
+        en: "Set of five nesting bowls with matching lids in grey, cream, mint, taupe and yellow. Bought at IKEA.",
+        he: "סט של חמש קערות שנכנסות זו בזו, עם מכסים תואמים, באפור, שמנת, מנטה, חום-אפור וצהוב. נקנה באיקאה."
+      }
+    },
+    {
+      id: "bowl-green",
+      category: "kitchenware",
+      status: "available",
+      price: 25,
+      images: ["images/bowl-green.jpg"],
+      store: { en: "H&M Home", he: "H&M Home" },
+      link: null,
+      title: { en: "Green ceramic serving bowl", he: "קערת הגשה מקרמיקה ירוקה" },
+      size: { en: "Ceramic, speckled glaze", he: "קרמיקה, זיגוג מנומר" },
+      desc: {
+        en: "Large serving bowl with a sea green speckled glaze and a dark rim. Bought at H&M Home.",
+        he: "קערת הגשה גדולה בזיגוג ירוק-ים מנומר עם שפה כהה. נקנה ב-H&M Home."
+      }
+    },
+    {
+      id: "bowl-white-oval",
+      category: "kitchenware",
+      status: "available",
+      price: 25,
+      images: ["images/bowl-white-oval.jpg"],
+      store: null,
+      link: null,
+      title: { en: "White oval serving bowl", he: "קערת הגשה אובלית לבנה" },
+      size: { en: "Glossy white", he: "לבן מבריק" },
+      desc: {
+        en: "Wide, shallow bowl in glossy white with an organic oval shape.",
+        he: "קערה רחבה ורדודה בלבן מבריק, בצורה אובלית אורגנית."
+      }
+    },
+    {
+      id: "platter-oval",
+      category: "kitchenware",
+      status: "available",
+      price: 25,
+      images: ["images/platter-oval.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Oval ceramic serving platter", he: "מגש הגשה אובלי מקרמיקה" },
+      size: { en: "Stoneware, speckled glaze", he: "קרמיקה, זיגוג מנוקד" },
+      desc: {
+        en: "Long oval stoneware platter with a speckled cream and sand glaze.",
+        he: "מגש קרמיקה אובלי וארוך בזיגוג מנוקד בגווני שמנת וחול."
+      }
+    },
+    {
+      id: "bowl-steel-deep",
+      category: "kitchenware",
+      status: "available",
+      price: 20,
+      images: ["images/bowl-steel-deep.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Deep stainless steel mixing bowl", he: "קערת ערבוב עמוקה מנירוסטה" },
+      size: { en: "Stainless steel", he: "נירוסטה" },
+      desc: {
+        en: "Deep mixing bowl in stainless steel.",
+        he: "קערת ערבוב עמוקה מנירוסטה."
+      }
+    },
+    {
+      id: "bowl-steel-wide",
+      category: "kitchenware",
+      status: "available",
+      price: 20,
+      images: ["images/bowl-steel-wide.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Wide stainless steel bowl", he: "קערת נירוסטה רחבה" },
+      size: { en: "Stainless steel", he: "נירוסטה" },
+      desc: {
+        en: "Wide stainless steel bowl for mixing or serving.",
+        he: "קערת נירוסטה רחבה לערבוב או להגשה."
+      }
+    },
+    {
+      id: "art-abstract",
+      category: "decor",
+      status: "available",
+      price: 250,
+      images: ["images/art-abstract.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Large framed abstract print", he: "הדפס אבסטרקטי גדול ממוסגר" },
+      size: { en: "Thin black frame", he: "מסגרת שחורה דקה" },
+      desc: {
+        en: "Large abstract print with green, blue and sand shapes on a white background, in a thin black frame.",
+        he: "הדפס אבסטרקטי גדול עם צורות בירוק, כחול וחול על רקע לבן, במסגרת שחורה דקה."
+      }
+    },
+    {
+      id: "print-beach",
+      category: "decor",
+      status: "available",
+      price: 200,
+      images: ["images/print-beach.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Framed beach umbrellas print", he: "הדפס ממוסגר של חוף עם שמשיות" },
+      size: { en: "Walnut-colour frame, white mat", he: "מסגרת בגוון אגוז, פספרטו לבן" },
+      desc: {
+        en: "Aerial photo of a beach dotted with colourful umbrellas. Framed in a walnut-colour wood frame with a white mat.",
+        he: "צילום אווירי של חוף מלא שמשיות צבעוניות. ממוסגר במסגרת עץ בגוון אגוז עם פספרטו לבן."
+      }
+    },
+    {
+      id: "rug-striped",
+      category: "decor",
+      status: "available",
+      price: 200,
+      images: ["images/rug-striped.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Striped flat-woven rug, black and white", he: "שטיח ארוג עם פסים, שחור ולבן" },
+      size: { en: "Flat-woven", he: "אריגה שטוחה" },
+      desc: {
+        en: "Flat-woven rug with a black and off-white stripe pattern.",
+        he: "שטיח באריגה שטוחה עם דוגמת פסים בשחור ובלבן שבור."
+      }
+    },
+    {
+      id: "rug-small",
+      category: "decor",
+      status: "available",
+      price: 100,
+      images: ["images/rug-small.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Small Berber-style rug, cream and grey", he: "שטיח קטן בסגנון ברברי, שמנת ואפור" },
+      size: { en: "High pile, with tassels", he: "שיער גבוה, עם גדילים" },
+      desc: {
+        en: "Soft high-pile rug in cream with a grey diamond pattern and braided tassels at both ends.",
+        he: "שטיח רך עם שיער גבוה בצבע שמנת, דוגמת מעוינים אפורה וגדילים קלועים בשני הקצוות."
+      }
+    },
+    {
+      id: "prints-bedroom",
+      category: "decor",
+      status: "available",
+      price: 100,
+      images: ["images/prints-bedroom.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Set of 3 framed abstract prints", he: "סט 3 הדפסים אבסטרקטיים ממוסגרים" },
+      size: { en: "Set of 3, black frames", he: "סט של 3, מסגרות שחורות" },
+      desc: {
+        en: "Three matching watercolour-style prints with blue and ochre shapes, in black frames.",
+        he: "שלושה הדפסים תואמים בסגנון צבעי מים עם צורות בכחול ובאוקר, במסגרות שחורות."
+      }
+    },
+    {
+      id: "cushions-grey",
+      category: "decor",
+      status: "available",
+      price: 50,
+      images: ["images/cushions-grey.jpg"],
+      store: { en: "Fox Home", he: "פוקס הום" },
+      link: null,
+      title: { en: "2 grey striped cushions with fringe", he: "2 כריות נוי אפורות עם פסים ופרנזים" },
+      size: { en: "Set of 2", he: "סט של 2" },
+      desc: {
+        en: "Pair of woven cushions in light grey with cream stripes and fringed edges. Bought at Fox Home.",
+        he: "זוג כריות ארוגות באפור בהיר עם פסים בצבע שמנת ושוליים עם פרנזים. נקנה בפוקס הום."
+      }
+    },
+    {
+      id: "cushions-striped",
+      category: "decor",
+      status: "available",
+      price: 50,
+      images: ["images/cushions-striped.jpg"],
+      store: { en: "Fox Home", he: "פוקס הום" },
+      link: null,
+      title: { en: "2 striped cushions, cream, mustard and grey", he: "2 כריות נוי עם פסים, שמנת, חרדל ואפור" },
+      size: { en: "Set of 2", he: "סט של 2" },
+      desc: {
+        en: "Pair of woven cotton cushions in cream with mustard and grey stripes. Bought at Fox Home.",
+        he: "זוג כריות כותנה ארוגות בצבע שמנת עם פסים בחרדל ובאפור. נקנה בפוקס הום."
+      }
+    },
+    {
+      id: "vase-white",
+      category: "decor",
+      status: "available",
+      price: 25,
+      images: ["images/vase-white.jpg"],
+      store: { en: "H&M Home", he: "H&M Home" },
+      link: null,
+      title: { en: "White sculptural vase", he: "אגרטל פיסולי לבן" },
+      size: { en: "Matte ceramic", he: "קרמיקה מט" },
+      desc: {
+        en: "Matte white ceramic vase with a rough, sandy texture and an asymmetric stacked shape. Bought at H&M Home.",
+        he: "אגרטל קרמיקה לבן מט במרקם מחוספס ובצורה א-סימטרית. נקנה ב-H&M Home."
+      }
+    },
+    {
+      id: "vase-green-twist",
+      category: "decor",
+      status: "available",
+      price: 25,
+      images: ["images/vase-green-twist.jpg"],
+      store: { en: "H&M Home", he: "H&M Home" },
+      link: null,
+      title: { en: "Green twisted vase", he: "אגרטל ירוק מסולסל" },
+      size: { en: "Ribbed, twisted shape", he: "צורה מסולסלת ומצולעת" },
+      desc: {
+        en: "Sage green vase with a ribbed, twisted shape and a bronze shimmer. Bought at H&M Home.",
+        he: "אגרטל בירוק מרווה בצורה מסולסלת ומצולעת עם ברק בגוון ברונזה. נקנה ב-H&M Home."
+      }
+    },
+    {
+      id: "vase-red",
+      category: "decor",
+      status: "available",
+      price: 25,
+      images: ["images/vase-red.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Small red glazed vase", he: "אגרטל קטן בזיגוג אדום" },
+      size: { en: "Small, glazed ceramic", he: "קטן, קרמיקה מזוגגת" },
+      desc: {
+        en: "Small ceramic vase with a red and brown speckled glaze and an hourglass shape.",
+        he: "אגרטל קרמיקה קטן בזיגוג אדום-חום מנומר ובצורת שעון חול."
+      }
+    },
+    {
+      id: "vase-smoked-glass",
+      category: "decor",
+      status: "available",
+      price: 25,
+      images: ["images/vase-smoked-glass.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Smoked glass vase", he: "אגרטל זכוכית מעושנת" },
+      size: { en: "Glass", he: "זכוכית" },
+      desc: {
+        en: "Wide vase in grey smoked glass with a flared neck.",
+        he: "אגרטל רחב מזכוכית אפורה מעושנת עם צוואר מתרחב."
+      }
+    },
+    {
+      id: "vase-black",
+      category: "decor",
+      status: "available",
+      price: 25,
+      images: ["images/vase-black.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Black sculptural vase", he: "אגרטל פיסולי שחור" },
+      size: { en: "Matte ceramic", he: "קרמיקה מט" },
+      desc: {
+        en: "Matte black ceramic vase with a faceted, crumpled shape.",
+        he: "אגרטל קרמיקה שחור מט בצורה מצולעת ומקומטת."
       }
     }
   ]
