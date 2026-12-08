@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moving Sale</title>
-<meta name="claude:search" content="A bilingual catalogue of second-hand furniture and home appliances for sale, with English and Hebrew shown together on one page, for pick-up in central Tel Aviv. Visitors filter by category and availability, tick the pieces they like and send one WhatsApp message asking if they are still available. Calm editorial look with a floating sale banner, a grid of product cards with photos and prices, and a selection bar that slides up from the bottom. Also a moving sale list or apartment sale page.">
+<meta name="claude:search" content="A bilingual moving sale catalogue of second-hand furniture, appliances, lighting, kitchenware and decor, with English and Hebrew shown together on one page, for pick-up in central Tel Aviv. Visitors filter by category and availability, switch between a detailed card view and a compact photo gallery with a swipeable item-by-item viewer, tick the pieces they like and send one WhatsApp message asking if they are still available. Calm editorial look with a floating sale banner, product cards with photos and prices, and a selection bar that slides up from the bottom. Also an apartment sale list or furniture for sale page.">
 <meta name="description" content="Moving sale. Pick-up in central Tel Aviv, cash or BIT only.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Frank+Ruhl+Libre:wght@700&family=Rubik:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Frank+Ruhl+Libre:wght@400;700&family=Rubik:wght@400;500;600&display=swap">
 <style>
 :root{
   /* Layout: floating sale banner, English left and Hebrew right, filterable grid of product cards, inquiry bar that slides up once something is ticked */
@@ -62,12 +62,21 @@ button{font-family:inherit}
 
 /* intro: English left, Hebrew right */
 .pair{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:26px 56px;padding:46px 0 40px}
-.intro h1,.intro .h1{font-family:var(--display);font-size:clamp(40px,6vw,62px);line-height:1.05;font-weight:600;color:var(--head);margin:0 0 16px;text-wrap:balance}
+.intro{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:0 56px;padding:46px 0 34px}
+.intro .col{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start}
+.intro h1,.intro .h1{font-family:var(--display);font-size:clamp(40px,6vw,62px);line-height:1.05;font-weight:600;color:var(--head);margin:0 0 18px;text-wrap:balance}
 .intro .h1{font-weight:700;font-size:clamp(36px,5.4vw,56px);line-height:1.14}
-.intro p{margin:0 0 8px;font-size:18px;line-height:1.5;color:var(--head)}
-.intro p.how{color:var(--muted);font-size:13.5px;line-height:1.55;margin:16px 0 0;padding-top:13px;border-top:1px solid var(--line);max-width:36em}
-.intro p.how strong{font-weight:500;color:var(--head)}
+.intro .lead{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.1vw,24px);line-height:1.4;color:var(--head);margin:0 0 20px;text-wrap:pretty}
+.intro [lang="he"] .lead{font-weight:400;font-size:clamp(19px,1.9vw,21.5px);line-height:1.62}
+.intro .note{font-size:15.5px;line-height:1.6;color:var(--head);margin:0;padding-top:16px;border-top:1px solid var(--line);text-wrap:pretty}
+.steps-h{margin:0 0 10px}
+.steps{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.steps li{display:flex;align-items:center;gap:14px;padding:16px 20px;border-inline-start:1px solid var(--line)}
+.steps li:first-child{border-inline-start:0}
+.steps .num{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--accent);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.steps p{margin:0}
+.steps .sv{font-size:15px;font-weight:500;color:var(--head);line-height:1.35}
+.steps .sv[lang="he"]{font-size:14px;font-weight:400;color:var(--muted);text-align:left;margin-top:1px}
 .count{padding:0 0 14px}
 
 /* filters */
@@ -135,6 +144,67 @@ button{font-family:inherit}
 .soldnote{font-size:15px;font-weight:500;color:var(--muted);padding:12px 0;margin:0}
 .empty{grid-column:1/-1;margin:0;padding:40px 0;color:var(--muted);font-size:17px}
 
+/* view toggle */
+.field.view{margin-inline-start:auto}
+.seg{display:flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.seg button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:37px;padding:0 12px;border:0;border-radius:7px;background:none;color:var(--muted);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background .3s ease,color .3s ease}
+.seg button:hover{color:var(--head)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.galhint{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;margin:-12px 0 18px;font-size:13.5px;color:var(--muted)}
+.galhint[hidden]{display:none}
+
+/* gallery view: compact tiles, tap one to open the item viewer */
+.open{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.open:focus-visible{outline-offset:-4px}
+.grid.gal{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.gal .card{position:relative;cursor:pointer;border-radius:10px}
+.gal .store,.gal .size,.gal .desc,.gal .more,.gal .paid,.gal .src,.gal .soldnote{display:none}
+.gal .body{padding:10px 12px 12px}
+.gal .t{font-size:14.5px;line-height:1.3;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:wrap}
+.gal .he-block{border-top:0;margin-top:2px;padding-top:0}
+.gal .he-block .t{font-size:13.5px;font-weight:400;color:var(--muted);-webkit-line-clamp:1}
+.gal .pricing{padding-top:8px}
+.gal .price{font-size:19px}
+.gal .badge{top:8px;left:8px;font-size:10px;padding:4px 8px}
+.gal .actions{position:absolute;top:8px;right:8px;margin:0}
+.gal .pick{width:40px;height:40px;padding:0;gap:0;justify-content:center;border-radius:50%;background:var(--card);box-shadow:0 8px 16px -10px rgb(var(--lift) / .9)}
+.gal .pick .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* item viewer: one piece per screen, swipe or use the arrows */
+body.viewing{overflow:hidden}
+body.viewing .bar{z-index:21}
+.viewer{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--bg);padding-bottom:var(--barh,0px);animation:vin .4s var(--ease)}
+.viewer[hidden]{display:none}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.vbar{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.vbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;min-width:42px;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--head);font-size:21px;line-height:1;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .3s ease}
+.vbtn:hover{transform:scale(1.05);box-shadow:0 10px 18px -10px rgb(var(--lift) / .8)}
+.vbtn:disabled{opacity:.3;cursor:default;transform:none;box-shadow:none}
+.vclose{padding:0 16px 0 13px;font-size:14px;font-weight:500;margin-inline-end:auto}
+.vclose:hover{transform:none}
+.vpos{margin:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vtrack{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;list-style:none;margin:0;padding:0}
+.vtrack::-webkit-scrollbar{display:none}
+.vslide{flex:0 0 100%;min-width:0;display:flex;overflow-y:auto;padding:16px 14px 26px;scroll-snap-align:center;scroll-snap-stop:always}
+.vcard{width:100%;max-width:520px;margin:auto}
+.vcard:hover{transform:none;box-shadow:none}
+.vcard.on:hover{box-shadow:0 0 0 3px rgb(var(--lift) / .16),0 26px 40px -30px rgb(var(--lift) / .7)}
+.vcard:hover .shots img{transform:none}
+.vcard .desc{display:block;overflow:visible}
+.vcard .more{display:none}
+@media (min-width:900px){
+  .vslide{padding:28px 92px 34px}
+  .vcard{max-width:1040px;flex-direction:row}
+  .vcard .tile{flex:0 0 50%;border-bottom:0;border-right:1px solid var(--line)}
+  .vcard .body{padding:30px 32px 28px}
+  .vcard .t{font-size:24px}
+  .vcard .he-block .t{font-size:21px}
+  .vcard .desc{font-size:16px}
+  .vnav{position:absolute;top:50%;width:54px;height:54px;margin-top:-27px;font-size:26px;box-shadow:0 14px 26px -16px rgb(var(--lift) / .9)}
+  #vprev{left:20px}
+  #vnext{right:20px}
+}
+
 /* footer + inquiry bar */
 .foot{margin-top:64px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .foot p{margin:0}
@@ -169,7 +239,12 @@ button{font-family:inherit}
 .btn:active{transform:scale(.98)}
 .btn[aria-disabled="true"]{background:transparent;color:var(--muted);border-color:var(--line);cursor:default;transform:none;box-shadow:none}
 @media (max-width:760px){
-  .intro{grid-template-columns:1fr;gap:22px;padding:30px 0 30px}
+  .intro{grid-template-columns:1fr;padding:30px 0 28px}
+  .intro .col{display:block}
+  .intro .col+.col{margin-top:34px}
+  .steps{grid-template-columns:1fr;margin-bottom:32px}
+  .steps li{padding:13px 16px;border-inline-start:0;border-top:1px solid var(--line)}
+  .steps li:first-child{border-top:0}
   .facts{grid-template-columns:1fr}
   .facts li{padding:18px 20px;border-inline-start:0;border-top:1px solid var(--line)}
   .facts li:first-child{border-top:0}
@@ -180,13 +255,15 @@ button{font-family:inherit}
   .pill{height:44px;padding:0 14px;font-size:13px;gap:8px}
   .chat{width:44px;height:44px}
   .mega{font-size:16px}
-  .intro p{font-size:17px}
   .field{flex:1 1 100%}
+  .field.view{margin-inline-start:0}
+  .grid.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .foot{margin-top:44px}
   .askrow{padding:18px 20px}
   .askbtn{width:100%;justify-content:center;height:auto;min-height:56px;padding:9px 20px;gap:12px}
   .askbtn .lb{flex-direction:column;align-items:flex-start;gap:0;line-height:1.3}
   .grid{gap:18px}
+  .vclose .he{display:none}
   .nav{width:42px;height:42px;margin-top:-21px}
   .btn{flex:1 1 100%}
   .sum{flex-basis:60%}
@@ -210,25 +287,50 @@ button{font-family:inherit}
   </div>
 
   <section class="intro">
-    <div class="in" style="--i:1">
+    <div class="col in" style="--i:1">
       <h1>Moving Sale</h1>
-      <p>Everything here is for pick-up in central Tel Aviv. Cash or BIT only.</p>
-      <p>Everything listed here has been recently purchased within the last few years and is in very good condition.</p>
-      <p class="how"><strong>How this works:</strong> Tick the pieces you are interested in, then use the Ask on WhatsApp button at the bottom to see if they're still available.</p>
+      <p class="lead">I'm moving, and unfortunately I can't take everything with me. Over the years, these pieces made my apartment a home, and they have been well looked after. Now they are looking for a second home. Take one piece or take it all, and enjoy them as much as I have.</p>
+      <p class="note">Everything listed is currently available and ready for pick-up in central Tel Aviv. Please pay by cash or BIT only. I'm here if you have any questions.</p>
     </div>
-    <div class="in" style="--i:2" lang="he" dir="rtl">
+    <div class="col in" style="--i:2" lang="he" dir="rtl">
       <p class="h1">מכירת מעבר דירה</p>
-      <p>כל הפריטים לאיסוף עצמי ממרכז תל אביב. תשלום במזומן או בביט בלבד.</p>
-      <p>כל הפריטים נרכשו בשנים האחרונות ונמצאים במצב טוב מאוד.</p>
-      <p class="how"><strong>איך זה עובד:</strong> סמנו את הפריטים שמעניינים אתכם, ואז לחצו על כפתור "שליחה בוואטסאפ" בתחתית כדי לבדוק אם הם עדיין זמינים.</p>
+      <p class="lead">אני עובר דירה, ולצערי לא אוכל לקחת הכול איתי. לאורך השנים הפריטים האלה הפכו את הדירה שלי לבית, והם נשמרו היטב. עכשיו הם מחפשים בית שני. קחו פריט אחד או קחו הכול, ותיהנו מהם כמו שאני נהניתי.</p>
+      <p class="note">כל הפריטים ברשימה זמינים כרגע ומוכנים לאיסוף עצמי ממרכז תל אביב. התשלום במזומן או בביט בלבד. אני כאן לכל שאלה.</p>
     </div>
   </section>
 
-  <div class="count pair in" style="--i:3">
+  <div class="in" style="--i:3">
+    <p class="caps steps-h">How this works · <span lang="he" dir="rtl">איך זה עובד</span></p>
+    <ol class="steps">
+      <li>
+        <span class="num" aria-hidden="true">1</span>
+        <div>
+          <p class="sv">Tick the pieces you like</p>
+          <p class="sv" lang="he" dir="rtl">סמנו את הפריטים שאהבתם</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">2</span>
+        <div>
+          <p class="sv">Tap Ask on WhatsApp at the bottom</p>
+          <p class="sv" lang="he" dir="rtl">לחצו על "שליחה בוואטסאפ" בתחתית</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">3</span>
+        <div>
+          <p class="sv">I'll let you know what's still available</p>
+          <p class="sv" lang="he" dir="rtl">אעדכן אתכם מה עדיין זמין</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="count pair in" style="--i:4">
     <p class="caps" id="count-en"></p>
     <p class="caps" id="count-he" lang="he" dir="rtl"></p>
   </div>
-  <div class="filters in" style="--i:4" id="filters">
+  <div class="filters in" style="--i:5" id="filters">
     <div class="field">
       <label class="caps" for="filter-category">Category · <span lang="he" dir="rtl">קטגוריה</span></label>
       <div class="sel"><select id="filter-category"></select></div>
@@ -237,7 +339,21 @@ button{font-family:inherit}
       <label class="caps" for="filter-availability">Availability · <span lang="he" dir="rtl">זמינות</span></label>
       <div class="sel"><select id="filter-availability"></select></div>
     </div>
+    <div class="field view">
+      <span class="caps" id="view-label">View · <span lang="he" dir="rtl">תצוגה</span></span>
+      <div class="seg" role="group" aria-labelledby="view-label">
+        <button type="button" data-view="details" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="6" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="6" rx="1.2"/><path d="M14 6h6.5M14 9h4M14 15h6.5M14 18h4"/></svg>
+          <span>Details · <span lang="he" dir="rtl">פירוט</span></span>
+        </button>
+        <button type="button" data-view="gallery" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg>
+          <span>Gallery · <span lang="he" dir="rtl">גלריה</span></span>
+        </button>
+      </div>
+    </div>
   </div>
+  <p class="galhint" id="galhint" hidden><span>Open any piece to see it up close, then swipe or use the arrows for the next one.</span> <span lang="he" dir="rtl">פתחו פריט כדי לראות אותו מקרוב, ואז החליקו או השתמשו בחיצים לפריט הבא.</span></p>
   <ul class="grid" id="grid"></ul>
 
   <footer class="foot">
@@ -289,6 +405,16 @@ button{font-family:inherit}
     <button type="button" class="clear" id="clear" hidden>Clear · <span lang="he">ניקוי</span></button>
     <a class="btn" id="wa" target="_blank" rel="noopener" aria-disabled="true"><span>Ask on WhatsApp</span><span lang="he" dir="rtl">שליחה בוואטסאפ</span></a>
   </div>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Item viewer" hidden>
+  <div class="vbar">
+    <button type="button" class="vbtn vclose" id="vclose"><span aria-hidden="true">✕</span><span>Close<span class="he"> · <span lang="he" dir="rtl">סגירה</span></span></span></button>
+    <p class="caps vpos" id="vpos" aria-live="polite"></p>
+    <button type="button" class="vbtn vnav" id="vprev" aria-label="Previous piece">‹</button>
+    <button type="button" class="vbtn vnav" id="vnext" aria-label="Next piece">›</button>
+  </div>
+  <ul class="vtrack" id="vtrack"></ul>
 </div>
 
 <script src="items.js"></script>
@@ -414,6 +540,16 @@ button{font-family:inherit}
   var sum = document.getElementById("sum");
   var wa = document.getElementById("wa");
   var clear = document.getElementById("clear");
+  var wrapEl = document.querySelector(".wrap");
+  var viewer = document.getElementById("viewer");
+  var vtrack = document.getElementById("vtrack");
+  var vpos = document.getElementById("vpos");
+  var vprev = document.getElementById("vprev");
+  var vnext = document.getElementById("vnext");
+  var vclose = document.getElementById("vclose");
+  var galhint = document.getElementById("galhint");
+  var viewBtns = document.querySelectorAll("[data-view]");
+  var view = mem.get("furniture-view") === "gallery" ? "gallery" : "details";
 
   /* cards rise into view as they are scrolled to */
   var io = null;
@@ -429,61 +565,71 @@ button{font-family:inherit}
     }, { rootMargin: "0px 0px -4% 0px", threshold: 0.04 });
   }
 
+  /* One card builder for the grid (tag "li") and for the item viewer (tag "article"). */
+  function cardHTML(it, tag, prefix) {
+    var compact = tag === "li" && view === "gallery";
+    var sold = it.status === "sold";
+    var on = picked.indexOf(it.id) >= 0;
+    var shots = it.images && it.images.length ? it.images : (it.image ? [it.image] : []);
+    if (compact) shots = shots.slice(0, 1);
+    var media = shots.length
+      ? '<div class="shots"' + (shots.length > 1 ? ' tabindex="0" aria-label="Photos, ' + shots.length + '"' : "") + ">" +
+        shots.map(function (src, k) {
+          return '<img src="' + esc(src) + '" alt="' + esc(it.title.en) + (shots.length > 1 ? ", photo " + (k + 1) : "") +
+            '" loading="lazy" width="1000" height="1000">';
+        }).join("") + "</div>" +
+        (shots.length > 1
+          ? '<button type="button" class="nav prev" data-step="-1" aria-label="Previous photo">‹</button>' +
+            '<button type="button" class="nav next" data-step="1" aria-label="Next photo">›</button>' +
+            '<span class="shotcount" data-total="' + shots.length + '">1 / ' + shots.length + "</span>"
+          : "")
+      : '<div class="nophoto"><p class="caps">' + esc(T.en.nophoto) + "<br>" + he(T.he.nophoto) + "</p></div>";
+    var badge = sold ? '<span class="badge">' + both("sold") + "</span>"
+      : it.status === "reserved" ? '<span class="badge">' + both("reserved") + "</span>" : "";
+    var open = compact
+      ? '<button type="button" class="open" aria-label="See details: ' + esc(it.title.en) + '"></button>'
+      : "";
+    var storeLine = "";
+    if (it.store) {
+      storeLine = '<p class="caps store">' + esc(it.store.en) +
+        (it.store.he && it.store.he !== it.store.en ? " · " + he(it.store.he) : "") + "</p>";
+    }
+    var paid = it.paid
+      ? '<span class="paid">' + esc(T.en.paid) + " " + ltr(money(it.paid)) + " · " + he(T.he.paid) + "</span>"
+      : "";
+    var pid = esc(prefix + it.id);
+    var action = sold
+      ? '<p class="soldnote">' + both("sold") + "</p>"
+      : '<label class="pick" for="' + pid + '"><input type="checkbox" id="' + pid +
+        '" data-id="' + esc(it.id) + '"' + (on ? " checked" : "") + '><span class="lbl">' + label(on) + "</span></label>";
+    var src = it.link
+      ? '<a class="src" href="' + esc(it.link.url) + '" target="_blank" rel="noopener">' +
+        both(it.link.kind === "listing" ? "listing" : "store") + "</a>"
+      : "";
+    return "<" + tag + ' class="card' + (tag === "li" ? "" : " vcard") + (sold ? " sold" : "") + (on ? " on" : "") +
+      '" data-card="' + esc(it.id) + '">' +
+      '<div class="tile">' + media + badge + open + "</div>" +
+      '<div class="body">' + storeLine +
+      '<h2 class="t">' + esc(it.title.en) + "</h2>" +
+      '<p class="size">' + esc(it.size.en) + "</p>" +
+      '<p class="desc">' + esc(it.desc.en) + "</p>" +
+      '<div class="he-block" lang="he" dir="rtl">' +
+      '<p class="t">' + esc(it.title.he) + "</p>" +
+      '<p class="size">' + esc(it.size.he) + "</p>" +
+      '<p class="desc">' + esc(it.desc.he) + "</p></div>" +
+      '<button type="button" class="more" aria-expanded="false">' + both("more") + "</button>" +
+      '<div class="pricing"><span class="price">' + ltr(money(it.price)) + "</span>" + paid + "</div>" +
+      '<div class="actions">' + action + src + "</div>" +
+      "</div></" + tag + ">";
+  }
+
   function renderGrid() {
     var list = visible();
     if (!list.length) {
       grid.innerHTML = '<li class="empty">' + "Nothing matches these filters. · " + he("אין פריטים שמתאימים לסינון.") + "</li>";
       return;
     }
-    grid.innerHTML = list.map(function (it) {
-      var sold = it.status === "sold";
-      var on = picked.indexOf(it.id) >= 0;
-      var shots = it.images && it.images.length ? it.images : (it.image ? [it.image] : []);
-      var media = shots.length
-        ? '<div class="shots"' + (shots.length > 1 ? ' tabindex="0" aria-label="Photos, ' + shots.length + '"' : "") + ">" +
-          shots.map(function (src, k) {
-            return '<img src="' + esc(src) + '" alt="' + esc(it.title.en) + (shots.length > 1 ? ", photo " + (k + 1) : "") +
-              '" loading="lazy" width="1000" height="1000">';
-          }).join("") + "</div>" +
-          (shots.length > 1
-            ? '<button type="button" class="nav prev" data-step="-1" aria-label="Previous photo">‹</button>' +
-              '<button type="button" class="nav next" data-step="1" aria-label="Next photo">›</button>' +
-              '<span class="shotcount" data-total="' + shots.length + '">1 / ' + shots.length + "</span>"
-            : "")
-        : '<div class="nophoto"><p class="caps">' + esc(T.en.nophoto) + "<br>" + he(T.he.nophoto) + "</p></div>";
-      var badge = sold ? '<span class="badge">' + both("sold") + "</span>"
-        : it.status === "reserved" ? '<span class="badge">' + both("reserved") + "</span>" : "";
-      var storeLine = "";
-      if (it.store) {
-        storeLine = '<p class="caps store">' + esc(it.store.en) +
-          (it.store.he && it.store.he !== it.store.en ? " · " + he(it.store.he) : "") + "</p>";
-      }
-      var paid = it.paid
-        ? '<span class="paid">' + esc(T.en.paid) + " " + ltr(money(it.paid)) + " · " + he(T.he.paid) + "</span>"
-        : "";
-      var action = sold
-        ? '<p class="soldnote">' + both("sold") + "</p>"
-        : '<label class="pick" for="pick-' + esc(it.id) + '"><input type="checkbox" id="pick-' + esc(it.id) +
-          '" data-id="' + esc(it.id) + '"' + (on ? " checked" : "") + '><span class="lbl">' + label(on) + "</span></label>";
-      var src = it.link
-        ? '<a class="src" href="' + esc(it.link.url) + '" target="_blank" rel="noopener">' +
-          both(it.link.kind === "listing" ? "listing" : "store") + "</a>"
-        : "";
-      return '<li class="card' + (sold ? " sold" : "") + (on ? " on" : "") + '" data-card="' + esc(it.id) + '">' +
-        '<div class="tile">' + media + badge + "</div>" +
-        '<div class="body">' + storeLine +
-        '<h2 class="t">' + esc(it.title.en) + "</h2>" +
-        '<p class="size">' + esc(it.size.en) + "</p>" +
-        '<p class="desc">' + esc(it.desc.en) + "</p>" +
-        '<div class="he-block" lang="he" dir="rtl">' +
-        '<p class="t">' + esc(it.title.he) + "</p>" +
-        '<p class="size">' + esc(it.size.he) + "</p>" +
-        '<p class="desc">' + esc(it.desc.he) + "</p></div>" +
-        '<button type="button" class="more" aria-expanded="false">' + both("more") + "</button>" +
-        '<div class="pricing"><span class="price">' + ltr(money(it.price)) + "</span>" + paid + "</div>" +
-        '<div class="actions">' + action + src + "</div>" +
-        "</div></li>";
-    }).join("");
+    grid.innerHTML = list.map(function (it) { return cardHTML(it, "li", "pick-"); }).join("");
     afterRender();
   }
 
@@ -505,6 +651,11 @@ button{font-family:inherit}
         io.observe(c);
       }
     });
+  }
+
+  /* the item viewer leaves room for the selection bar when it is showing */
+  function setBarHeight() {
+    document.documentElement.style.setProperty("--barh", picked.length ? bar.offsetHeight + "px" : "0px");
   }
 
   var lastCount = -1;
@@ -530,6 +681,7 @@ button{font-family:inherit}
       clear.hidden = false;
     }
     bar.classList.toggle("on", chosen.length > 0);
+    setBarHeight();
     if (lastCount >= 0 && chosen.length && chosen.length !== lastCount) {
       sum.classList.remove("pop");
       void sum.offsetWidth;
@@ -544,44 +696,24 @@ button{font-family:inherit}
     document.getElementById("count-he").textContent = T.he.count(items.length, avail);
   }
 
-  function setCard(card, on) {
-    card.classList.toggle("on", on);
-    card.querySelector(".lbl").innerHTML = label(on);
+  /* a piece can be on screen twice (grid and viewer), so selection is painted on every copy */
+  function paint(id, on) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-card="' + id + '"]'), function (card) {
+      card.classList.toggle("on", on);
+      var inp = card.querySelector("input[data-id]");
+      if (inp) inp.checked = on;
+      var l = card.querySelector(".lbl");
+      if (l) l.innerHTML = label(on);
+    });
   }
-
-  grid.addEventListener("change", function (e) {
-    var id = e.target && e.target.getAttribute("data-id");
-    if (!id) return;
+  function setPicked(id, on) {
     var at = picked.indexOf(id);
-    if (e.target.checked && at < 0) picked.push(id);
-    if (!e.target.checked && at >= 0) picked.splice(at, 1);
+    if (on && at < 0) picked.push(id);
+    if (!on && at >= 0) picked.splice(at, 1);
     mem.set("furniture-picked", JSON.stringify(picked));
-    setCard(e.target.closest("[data-card]"), e.target.checked);
+    paint(id, on);
     renderBar();
-  });
-
-  grid.addEventListener("click", function (e) {
-    if (!e.target.closest) return;
-    var nav = e.target.closest(".nav");
-    if (nav) {
-      var sc = nav.parentNode.querySelector(".shots");
-      sc.scrollBy({ left: Number(nav.getAttribute("data-step")) * sc.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
-      return;
-    }
-    var more = e.target.closest(".more");
-    if (more) {
-      var open = more.closest(".card").classList.toggle("open");
-      more.setAttribute("aria-expanded", open ? "true" : "false");
-      more.innerHTML = both(open ? "less" : "more");
-    }
-  });
-
-  grid.addEventListener("scroll", function (e) {
-    var sc = e.target;
-    if (!sc.classList || !sc.classList.contains("shots")) return;
-    var c = sc.parentNode.querySelector(".shotcount");
-    if (c) c.textContent = (Math.round(sc.scrollLeft / sc.clientWidth) + 1) + " / " + c.getAttribute("data-total");
-  }, true);
+  }
 
   function imgDone(e) {
     var img = e.target;
@@ -590,27 +722,159 @@ button{font-family:inherit}
     var tile = img.closest(".tile");
     if (tile && !tile.querySelector("img.ld")) tile.classList.remove("loading");
   }
-  grid.addEventListener("load", imgDone, true);
-  grid.addEventListener("error", imgDone, true);
+
+  function wire(root) {
+    root.addEventListener("change", function (e) {
+      var id = e.target && e.target.getAttribute("data-id");
+      if (id) setPicked(id, e.target.checked);
+    });
+    root.addEventListener("click", function (e) {
+      if (!e.target.closest) return;
+      var nav = e.target.closest(".nav");
+      if (nav) {
+        var sc = nav.parentNode.querySelector(".shots");
+        sc.scrollBy({ left: Number(nav.getAttribute("data-step")) * sc.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+        return;
+      }
+      var more = e.target.closest(".more");
+      if (more) {
+        var open = more.closest(".card").classList.toggle("open");
+        more.setAttribute("aria-expanded", open ? "true" : "false");
+        more.innerHTML = both(open ? "less" : "more");
+        return;
+      }
+      if (root === grid && view === "gallery" && !e.target.closest(".pick")) {
+        var card = e.target.closest("[data-card]");
+        if (card) openViewer(card.getAttribute("data-card"));
+      }
+    });
+    root.addEventListener("scroll", function (e) {
+      var sc = e.target;
+      if (!sc.classList || !sc.classList.contains("shots")) return;
+      var c = sc.parentNode.querySelector(".shotcount");
+      if (c) c.textContent = (Math.round(sc.scrollLeft / sc.clientWidth) + 1) + " / " + c.getAttribute("data-total");
+    }, true);
+    root.addEventListener("load", imgDone, true);
+    root.addEventListener("error", imgDone, true);
+  }
+  wire(grid);
+  wire(vtrack);
+
+  function toFilters() {
+    var top = filtersEl.getBoundingClientRect().top;
+    if (top < 0) window.scrollTo({ top: window.pageYOffset + top - 84, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  /* view toggle: detailed cards or a compact gallery */
+  function applyView() {
+    grid.classList.toggle("gal", view === "gallery");
+    galhint.hidden = view !== "gallery";
+    Array.prototype.forEach.call(viewBtns, function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-view") === view ? "true" : "false");
+    });
+  }
+  Array.prototype.forEach.call(viewBtns, function (b) {
+    b.addEventListener("click", function () {
+      var next = b.getAttribute("data-view");
+      if (next === view) return;
+      view = next;
+      mem.set("furniture-view", view);
+      applyView();
+      renderGrid();
+      toFilters();
+    });
+  });
+
+  /* item viewer: every piece that matches the filters, one per screen */
+  var vlist = [];
+  var vwant = 0;
+  var vopen = false;
+  var vpushed = false;
+  var vtimer = 0;
+  function vClamp(i) { return Math.max(0, Math.min(vlist.length - 1, i)); }
+  function vAt() { return vClamp(Math.round(vtrack.scrollLeft / (vtrack.clientWidth || 1))); }
+  function vLabel(i) {
+    vpos.textContent = (i + 1) + " / " + vlist.length;
+    vprev.disabled = i <= 0;
+    vnext.disabled = i >= vlist.length - 1;
+  }
+  function vGo(i, smooth) {
+    i = vClamp(i);
+    vwant = i;
+    vtrack.scrollTo({ left: i * vtrack.clientWidth, behavior: smooth && !reduceMotion ? "smooth" : "auto" });
+    if (!smooth || reduceMotion) vLabel(i);
+  }
+  function openViewer(id) {
+    vlist = visible();
+    var at = -1;
+    vlist.forEach(function (it, i) { if (it.id === id) at = i; });
+    if (at < 0) return;
+    vtrack.innerHTML = vlist.map(function (it) {
+      return '<li class="vslide">' + cardHTML(it, "article", "vpick-") + "</li>";
+    }).join("");
+    viewer.hidden = false;
+    document.body.classList.add("viewing");
+    wrapEl.inert = true;
+    vopen = true;
+    setBarHeight();
+    vGo(at, false);
+    vclose.focus();
+    try { window.history.pushState({ viewer: 1 }, ""); vpushed = true; } catch (e) { vpushed = false; }
+  }
+  function closeViewer(fromBack) {
+    if (!vopen) return;
+    vopen = false;
+    var last = vlist[vAt()];
+    viewer.hidden = true;
+    vtrack.innerHTML = "";
+    document.body.classList.remove("viewing");
+    wrapEl.inert = false;
+    var card = last && grid.querySelector('[data-card="' + last.id + '"]');
+    if (card) {
+      card.scrollIntoView({ block: "center", behavior: "auto" });
+      var o = card.querySelector(".open");
+      if (o) o.focus({ preventScroll: true });
+    }
+    var goBack = vpushed && !fromBack;
+    vpushed = false;
+    if (goBack) { try { window.history.back(); } catch (e) {} }
+  }
+  vtrack.addEventListener("scroll", function () {
+    vLabel(vAt());
+    clearTimeout(vtimer);
+    vtimer = setTimeout(function () { vwant = vAt(); }, 140);
+  });
+  vprev.addEventListener("click", function () { vGo(vwant - 1, true); });
+  vnext.addEventListener("click", function () { vGo(vwant + 1, true); });
+  vclose.addEventListener("click", function () { closeViewer(false); });
+  window.addEventListener("popstate", function () { closeViewer(true); });
+  document.addEventListener("keydown", function (e) {
+    if (!vopen) return;
+    if (e.key === "Escape") { closeViewer(false); return; }
+    if (e.target && e.target.closest && e.target.closest(".shots")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); vGo(vwant + 1, true); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); vGo(vwant - 1, true); }
+  });
+  window.addEventListener("resize", function () {
+    setBarHeight();
+    if (vopen) vGo(vwant, false);
+  });
 
   function onFilter() {
     activeCat = catSel.value;
     activeAvail = availSel.value;
     renderFilters();
     renderGrid();
-    var top = filtersEl.getBoundingClientRect().top;
-    if (top < 0) window.scrollTo({ top: window.pageYOffset + top - 84, behavior: reduceMotion ? "auto" : "smooth" });
+    toFilters();
   }
   catSel.addEventListener("change", onFilter);
   availSel.addEventListener("change", onFilter);
 
   clear.addEventListener("click", function () {
+    var was = picked.slice();
     picked = [];
     mem.set("furniture-picked", "[]");
-    Array.prototype.forEach.call(grid.querySelectorAll("input:checked"), function (inp) {
-      inp.checked = false;
-      setCard(inp.closest("[data-card]"), false);
-    });
+    was.forEach(function (id) { paint(id, false); });
     renderBar();
   });
 
@@ -624,6 +888,7 @@ button{font-family:inherit}
 
   renderCount();
   renderFilters();
+  applyView();
   renderGrid();
   renderBar();
 })();

@@ -28,6 +28,12 @@ Open `items.js` and edit the item.
 - Add an item: copy an existing block, give it a new `id`, set its `category`, and fill in both languages.
 - Categories: the filter buttons come from the `categories` list at the top of `items.js`. Rename one there, or add a new one and use its `id` on the items. The second dropdown filters by availability: `available` items count as available, `reserved` and `sold` as not available.
 
+## Views
+
+Visitors can switch between two views with the toggle next to the filters. Details shows full cards with descriptions. Gallery shows small photo tiles, and opening a tile shows one piece per screen that can be swiped or stepped through with the arrows. The choice is remembered on the visitor's device.
+
+The intro text and the three "How this works" steps are plain HTML near the top of `index.html`.
+
 The WhatsApp number is the `whatsapp` value at the top of `items.js`, digits only with country code.
 
 The page carries a `noindex` tag so search engines do not list it. Remove that line in `index.html` if you want it to be found.
