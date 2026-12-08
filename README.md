@@ -1,4 +1,4 @@
-# Furniture for sale
+# Moving Sale
 
 A small static catalogue. Visitors tick the pieces they like and send one WhatsApp message asking if they are still available. English and Hebrew are shown together on one page. No build step, no backend.
 
