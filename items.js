@@ -17,27 +17,12 @@ window.CATALOGUE = {
     { id: "bedroom", en: "Bedroom and office", he: "חדר שינה ומשרד" },
     { id: "appliances", en: "Appliances and TV", he: "מוצרי חשמל" },
     { id: "lighting", en: "Lighting", he: "תאורה" },
-    { id: "outdoor", en: "Balcony and bath", he: "מרפסת ואמבטיה" },
+    { id: "outdoor", en: "Balcony", he: "מרפסת" },
+    { id: "bath", en: "Bathroom and laundry", he: "אמבטיה וכביסה" },
     { id: "kitchenware", en: "Kitchenware", he: "כלי מטבח" },
     { id: "decor", en: "Decor and textiles", he: "עיצוב וטקסטיל" }
   ],
   items: [
-    {
-      id: "rug-madrid",
-      category: "living",
-      status: "available",
-      price: 750,
-      paid: 1192,
-      images: ["images/rug-madrid.jpg"],
-      store: { en: "Carpet Shop", he: "השטיח האדום" },
-      link: { kind: "listing", url: "https://www.carpetshop.co.il/products/madrid-16-grey-dark-blue" },
-      title: { en: "Madrid rug, grey and dark blue", he: "שטיח מדריד, אפור וכחול כהה" },
-      size: { en: "160 x 230 cm", he: "160x230 ס\"מ" },
-      desc: {
-        en: "Madrid 16 rug in grey and dark blue from Carpet Shop (HaShatiach HaAdom), 160 x 230 cm. Modern abstract pattern in soft monochrome tones, woven at two pile heights for a textured, 3D look. Soft underfoot, easy to clean and pet friendly.",
-        he: "שטיח מדריד 16 בגווני אפור וכחול כהה מרשת השטיח האדום, 160x230 ס\"מ. דוגמה אבסטרקטית מודרנית בגוונים מונוכרומטיים, באריגה בשני גבהים שיוצרת טקסטורה תלת ממדית. רך ונעים למגע, קל לניקוי ומתאים לבעלי חיים."
-      }
-    },
     {
       id: "coffee-table-bonny",
       category: "living",
@@ -672,21 +657,6 @@ window.CATALOGUE = {
       }
     },
     {
-      id: "shelf-bamboo",
-      category: "outdoor",
-      status: "available",
-      price: 100,
-      images: ["images/shelf-bamboo.jpg"],
-      store: null,
-      link: null,
-      title: { en: "Bamboo shelf unit", he: "כוננית במבוק" },
-      size: { en: "4 shelves", he: "4 מדפים" },
-      desc: {
-        en: "Narrow shelf unit with a bamboo frame and four white slatted shelves. Works well in a bathroom for towels and toiletries, or anywhere that needs slim storage.",
-        he: "כוננית צרה עם מסגרת במבוק וארבעה מדפי שלבים לבנים. מתאימה לחדר אמבטיה למגבות ולמוצרי טיפוח, או לכל מקום שצריך בו אחסון צר."
-      }
-    },
-    {
       id: "outdoor-sofa-set",
       category: "outdoor",
       status: "available",
@@ -717,8 +687,23 @@ window.CATALOGUE = {
       }
     },
     {
+      id: "shelf-bamboo",
+      category: "bath",
+      status: "available",
+      price: 100,
+      images: ["images/shelf-bamboo.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Bamboo shelf unit", he: "כוננית במבוק" },
+      size: { en: "4 shelves", he: "4 מדפים" },
+      desc: {
+        en: "Narrow shelf unit with a bamboo frame and four white slatted shelves. Works well in a bathroom for towels and toiletries, or anywhere that needs slim storage.",
+        he: "כוננית צרה עם מסגרת במבוק וארבעה מדפי שלבים לבנים. מתאימה לחדר אמבטיה למגבות ולמוצרי טיפוח, או לכל מקום שצריך בו אחסון צר."
+      }
+    },
+    {
       id: "bath-cabinet",
-      category: "outdoor",
+      category: "bath",
       status: "available",
       price: 150,
       images: ["images/bath-cabinet.jpg", "images/bath-cabinet-open.jpg"],
@@ -733,7 +718,7 @@ window.CATALOGUE = {
     },
     {
       id: "laundry-basket",
-      category: "outdoor",
+      category: "bath",
       status: "available",
       price: 50,
       images: ["images/laundry-basket.jpg"],
@@ -748,7 +733,7 @@ window.CATALOGUE = {
     },
     {
       id: "drying-rack",
-      category: "outdoor",
+      category: "bath",
       status: "available",
       price: 20,
       images: ["images/drying-rack.jpg"],
@@ -1119,6 +1104,22 @@ window.CATALOGUE = {
       desc: {
         en: "Wide stainless steel bowl for mixing or serving.",
         he: "קערת נירוסטה רחבה לערבוב או להגשה."
+      }
+    },
+    {
+      id: "rug-madrid",
+      category: "decor",
+      status: "available",
+      price: 750,
+      paid: 1192,
+      images: ["images/rug-madrid.jpg"],
+      store: { en: "Carpet Shop", he: "השטיח האדום" },
+      link: { kind: "listing", url: "https://www.carpetshop.co.il/products/madrid-16-grey-dark-blue" },
+      title: { en: "Madrid rug, grey and dark blue", he: "שטיח מדריד, אפור וכחול כהה" },
+      size: { en: "160 x 230 cm", he: "160x230 ס\"מ" },
+      desc: {
+        en: "Madrid 16 rug in grey and dark blue from Carpet Shop (HaShatiach HaAdom), 160 x 230 cm. Modern abstract pattern in soft monochrome tones, woven at two pile heights for a textured, 3D look. Soft underfoot, easy to clean and pet friendly.",
+        he: "שטיח מדריד 16 בגווני אפור וכחול כהה מרשת השטיח האדום, 160x230 ס\"מ. דוגמה אבסטרקטית מודרנית בגוונים מונוכרומטיים, באריגה בשני גבהים שיוצרת טקסטורה תלת ממדית. רך ונעים למגע, קל לניקוי ומתאים לבעלי חיים."
       }
     },
     {
