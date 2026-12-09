@@ -20,7 +20,9 @@ window.CATALOGUE = {
     { id: "outdoor", en: "Balcony", he: "מרפסת" },
     { id: "bath", en: "Bathroom and laundry", he: "אמבטיה וכביסה" },
     { id: "kitchenware", en: "Kitchenware", he: "כלי מטבח" },
-    { id: "decor", en: "Decor and textiles", he: "עיצוב וטקסטיל" }
+    { id: "decor", en: "Decor and textiles", he: "עיצוב וטקסטיל" },
+    { id: "sport", en: "Sport and wellness", he: "ספורט ובריאות" },
+    { id: "home", en: "Tools and home essentials", he: "כלים וציוד לבית" }
   ],
   items: [
     {
@@ -744,6 +746,21 @@ window.CATALOGUE = {
       desc: {
         en: "Lightweight white drying rack that folds flat for storage.",
         he: "מתקן ייבוש לבן וקל שמתקפל לאחסון שטוח."
+      }
+    },
+    {
+      id: "toilet-roll-stand",
+      category: "bath",
+      status: "available",
+      price: 20,
+      images: ["images/toilet-roll-stand.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Freestanding toilet roll holder, chrome", he: "מעמד עומד לנייר טואלט, כרום" },
+      size: { en: "Freestanding, chrome", he: "עומד, כרום" },
+      desc: {
+        en: "Freestanding toilet roll holder in chrome with a weighted round base. No drilling needed.",
+        he: "מעמד עומד לנייר טואלט מכרום עם בסיס עגול וכבד. ללא צורך בקידוח."
       }
     },
     {
@@ -1600,6 +1617,171 @@ window.CATALOGUE = {
       desc: {
         en: "Pair of small ceramic plant pots with a rounded shape and a matte speckled white glaze.",
         he: "זוג עציצי קרמיקה קטנים בצורה מעוגלת ובזיגוג לבן מט מנוקד."
+      }
+    },
+    {
+      id: "coasters-marble",
+      category: "decor",
+      status: "available",
+      price: 50,
+      images: ["images/coasters-marble.jpg", "images/coasters-marble-open.jpg"],
+      store: null,
+      link: null,
+      title: { en: "4 marble coasters with holder", he: "4 תחתיות שיש עם מעמד" },
+      size: { en: "Set of 4 with holder", he: "סט של 4 עם מעמד" },
+      desc: {
+        en: "Set of four round marble coasters in a matching marble holder, in grey and blush tones.",
+        he: "סט של ארבע תחתיות עגולות משיש במעמד שיש תואם, בגווני אפור וורדרד."
+      }
+    },
+    {
+      id: "bottles-glass",
+      category: "decor",
+      status: "available",
+      price: 20,
+      images: ["images/bottles-glass.jpg", "images/bottles-glass-tall.jpg", "images/bottles-glass-large.jpg", "images/bottles-glass-yellow.jpg"],
+      store: null,
+      link: null,
+      title: { en: "3 glass bottle vases", he: "3 אגרטלי בקבוק מזכוכית" },
+      size: { en: "Set of 3", he: "סט של 3" },
+      desc: {
+        en: "Set of three glass bottle vases in different shapes: a tall clear bottle, a large apothecary-style bottle with a smoky tint and a square bottle with a yellow tint.",
+        he: "סט של שלושה אגרטלי בקבוק מזכוכית בצורות שונות: בקבוק שקוף וגבוה, בקבוק גדול בסגנון בית מרקחת בגוון מעושן ובקבוק מרובע בגוון צהבהב."
+      }
+    },
+    {
+      id: "massage-gun",
+      category: "sport",
+      status: "available",
+      price: 100,
+      images: ["images/massage-gun.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Massage gun with 4 heads", he: "אקדח עיסוי עם 4 ראשים" },
+      size: { en: "4 heads, USB charging", he: "4 ראשים, טעינת USB" },
+      desc: {
+        en: "B Patent professional massage gun with four massage heads, 32 intensity levels and a digital touch display. Comes with a USB charging cable and the original box.",
+        he: "אקדח עיסוי מקצועי של B Patent עם ארבעה ראשי עיסוי, 32 דרגות עוצמה וצג מגע דיגיטלי. כולל כבל טעינה USB ואריזה מקורית."
+      }
+    },
+    {
+      id: "resistance-band",
+      category: "sport",
+      status: "available",
+      price: 20,
+      images: ["images/resistance-band.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Resistance band with handles", he: "גומיית התנגדות עם ידיות" },
+      size: { en: "With foam handles", he: "עם ידיות ספוג" },
+      desc: {
+        en: "Resistance tube with padded foam handles for strength and mobility training at home.",
+        he: "גומיית התנגדות עם ידיות ספוג מרופדות לאימוני כוח ותנועתיות בבית."
+      }
+    },
+    {
+      id: "ab-wheel",
+      category: "sport",
+      status: "available",
+      price: 20,
+      images: ["images/ab-wheel.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Ab wheel roller", he: "גלגל בטן" },
+      size: { en: "Double wheel", he: "גלגל כפול" },
+      desc: {
+        en: "Double-wheel ab roller with foam grips for core training.",
+        he: "גלגל בטן כפול עם ידיות ספוג לאימוני ליבה."
+      }
+    },
+    {
+      id: "safe-yale",
+      category: "home",
+      status: "available",
+      price: 350,
+      images: ["images/safe-yale.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Yale electronic safe", he: "כספת אלקטרונית Yale" },
+      size: { en: "Digital keypad", he: "לוח מקשים דיגיטלי" },
+      desc: {
+        en: "Yale electronic safe in black with a digital keypad and a turn handle. A compact size for home use.",
+        he: "כספת אלקטרונית של Yale בשחור עם לוח מקשים דיגיטלי וידית סיבוב. בגודל קומפקטי לשימוש ביתי."
+      }
+    },
+    {
+      id: "emergency-kit",
+      category: "home",
+      status: "available",
+      price: 150,
+      images: ["images/emergency-kit.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Home emergency kit", he: "ערכת חירום לבית" },
+      size: { en: "First aid, lights, radio and more", he: "עזרה ראשונה, תאורה, רדיו ועוד" },
+      desc: {
+        en: "Home emergency kit: first aid bag, B Power car jump starter in a case, Gold Line rechargeable emergency light, two more LED emergency lights, an FM/AM/SW radio, two foldable water containers and emergency blankets. Great to keep in the mamad (safe room).",
+        he: "ערכת חירום לבית: תיק עזרה ראשונה, ערכת התנעה לרכב B Power במזוודה, תאורת חירום נטענת Gold Line, שתי תאורות חירום LED נוספות, רדיו FM/AM/SW, שני מיכלי מים מתקפלים ושמיכות חירום. מושלם לממ\"ד."
+      }
+    },
+    {
+      id: "power-strips",
+      category: "home",
+      status: "available",
+      price: 30,
+      images: ["images/power-strips.jpg"],
+      store: null,
+      link: null,
+      title: { en: "Power strips and adapters bundle", he: "חבילת מפצלים ומאריכים" },
+      size: { en: "8 pieces, Israeli sockets", he: "8 חלקים, שקע ישראלי" },
+      desc: {
+        en: "Bundle for Israeli sockets: two 6-socket power strips, one long extension cord, four double adapters and one plug-in mechanical timer.",
+        he: "חבילה לשקע ישראלי: שני מפצלים עם 6 שקעים, כבל מאריך ארוך אחד, ארבעה מפצלים כפולים וטיימר מכני אחד לשקע."
+      }
+    },
+    {
+      id: "tool-kit",
+      category: "home",
+      status: "available",
+      price: 25,
+      images: ["images/tool-kit.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "store", url: "https://www.ikea.com/il/he/" },
+      title: { en: "Compact tool kit in a case", he: "ערכת כלים קומפקטית בקופסה" },
+      size: { en: "Hammer, wrench, pliers, screwdriver", he: "פטיש, מפתח שוודי, פלייר, מברג" },
+      desc: {
+        en: "Compact tool kit in a case: claw hammer, adjustable wrench, combination pliers and a screwdriver with interchangeable bits. Bought at IKEA.",
+        he: "ערכת כלים קומפקטית בקופסה: פטיש, מפתח שוודי, פלייר ומברג עם ביטים מתחלפים. נקנתה באיקאה."
+      }
+    },
+    {
+      id: "screws-box",
+      category: "home",
+      status: "available",
+      price: 10,
+      images: ["images/screws-box.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "store", url: "https://www.ikea.com/il/he/" },
+      title: { en: "Box of assorted screws and wall plugs", he: "קופסת ברגים ודיבלים מעורבים" },
+      size: { en: "Screws and wall plugs", he: "ברגים ודיבלים" },
+      desc: {
+        en: "Organiser box with assorted wood screws in several lengths and plastic wall plugs. Bought at IKEA.",
+        he: "קופסה מחולקת עם ברגים לעץ במגוון אורכים ודיבלים מפלסטיק. נקנתה באיקאה."
+      }
+    },
+    {
+      id: "hangers-wood",
+      category: "home",
+      status: "available",
+      price: 1,
+      images: ["images/hangers-wood.jpg"],
+      store: { en: "IKEA", he: "איקאה" },
+      link: { kind: "store", url: "https://www.ikea.com/il/he/" },
+      title: { en: "Wooden clothes hangers", he: "קולבי עץ" },
+      size: { en: "75 available, price is per hanger", he: "75 יחידות, המחיר לקולב" },
+      desc: {
+        en: "Wooden clothes hangers with a trouser bar and notches for straps. 75 available at ₪1 each, take as many as you like. Bought at IKEA.",
+        he: "קולבי עץ עם מוט למכנסיים ושקעים לכתפיות. 75 קולבים, 1 ש\"ח לקולב, קחו כמה שתרצו. נקנו באיקאה."
       }
     }
   ]
