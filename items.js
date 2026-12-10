@@ -8,9 +8,14 @@
   images:  one or more files inside /images, first one is the main photo.
            An empty list [] shows the "photo on request" tile
   link:    where it was bought. kind "listing" = live product page, "store" = shop homepage
+
+  statusSheet: link to the published "Site status" tab of the Google Sheet (CSV). When it is set,
+           the Status column in the sheet decides what shows as available, reserved or sold,
+           and the status lines below are only the fallback if the sheet can't be reached.
 */
 window.CATALOGUE = {
   whatsapp: "972548644606",
+  statusSheet: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRFz9wOPT9-KMXoAlkM-xjfEQzjaji2pmiw25tcOF1jV4xBorEca9_ZHwPjhNYN4wXdB0gGIq1QkDPS/pub?gid=771001&single=true&output=csv",
   categories: [
     { id: "living", en: "Living room", he: "סלון" },
     { id: "dining", en: "Dining and kitchen", he: "פינת אוכל ומטבח" },

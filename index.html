@@ -304,12 +304,12 @@ body.viewing .bar{z-index:21}
     <div class="col in" style="--i:1">
       <h1>Moving Sale</h1>
       <p class="lead">I'm moving and unfortunately I can't take everything with me. Over the years, these pieces made my apartment a home, and they have been well looked after. Now they are looking for a second home. Take one piece or take it all, and enjoy them as much as I have.</p>
-      <p class="note">Everything listed is currently available and ready for pick-up in central Tel Aviv. Please pay by cash or BIT only. I'm here if you have any questions.</p>
+      <p class="note">Everything marked available is ready for pick-up in central Tel Aviv. Please pay by cash or BIT only. I'm here if you have any questions.</p>
     </div>
     <div class="col in" style="--i:2" lang="he" dir="rtl">
       <p class="h1">מכירת מעבר דירה</p>
       <p class="lead">אני עובר דירה, ולצערי לא אוכל לקחת הכול איתי. לאורך השנים הפריטים האלה הפכו את הדירה שלי לבית, והם נשמרו היטב. עכשיו הם מחפשים בית שני. קחו פריט אחד או קחו הכול, ותיהנו מהם כמו שאני נהניתי.</p>
-      <p class="note">כל הפריטים ברשימה זמינים כרגע ומוכנים לאיסוף עצמי ממרכז תל אביב. התשלום במזומן או בביט בלבד. אני כאן לכל שאלה.</p>
+      <p class="note">כל פריט שמסומן כזמין מוכן לאיסוף עצמי ממרכז תל אביב. התשלום במזומן או בביט בלבד. אני כאן לכל שאלה.</p>
     </div>
   </section>
 
@@ -523,9 +523,13 @@ body.viewing .bar{z-index:21}
   }
 
   var order = { available: 0, reserved: 1, sold: 2 };
-  var items = data.items.slice().sort(function (a, b) {
-    return (order[a.status] || 0) - (order[b.status] || 0);
-  });
+  var items = [];
+  function sortItems() {
+    items = data.items.slice().sort(function (a, b) {
+      return (order[a.status] || 0) - (order[b.status] || 0);
+    });
+  }
+  sortItems();
 
   /* filters */
   var cats = data.categories || [];
@@ -966,6 +970,41 @@ body.viewing .bar{z-index:21}
   applyView();
   renderGrid();
   renderBar();
+
+  /* Live availability: when items.js names a published Google Sheet (a CSV with id and status columns),
+     the sheet decides what is available. If it can't be reached, the statuses in items.js stay. */
+  function normStatus(s) {
+    s = String(s || "").trim().toLowerCase();
+    if (s === "sold" || s === "not available" || s === "unavailable") return "sold";
+    if (s === "reserved") return "reserved";
+    if (s === "available") return "available";
+    return "";
+  }
+  function applyStatuses(csv) {
+    var changed = false;
+    String(csv).split(/\r?\n/).forEach(function (line) {
+      var cells = line.split(",").map(function (c) { return c.replace(/^\s*"?|"?\s*$/g, ""); });
+      var it = byId[cells[0]];
+      var st = normStatus(cells[1]);
+      if (it && st && it.status !== st) { it.status = st; changed = true; }
+    });
+    if (!changed) return;
+    sortItems();
+    picked = picked.filter(function (id) { return byId[id] && byId[id].status !== "sold"; });
+    mem.set("furniture-picked", JSON.stringify(picked));
+    renderCount();
+    renderFilters();
+    renderGrid();
+    renderBar();
+  }
+  if (data.statusSheet && window.fetch) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var giveUp = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    window.fetch(data.statusSheet, ctl ? { signal: ctl.signal, cache: "no-store" } : { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.text(); })
+      .then(function (t) { clearTimeout(giveUp); applyStatuses(t); })
+      .catch(function () { clearTimeout(giveUp); });
+  }
 })();
 </script>
 </body>

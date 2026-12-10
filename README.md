@@ -16,6 +16,12 @@ A small static catalogue. Visitors tick the pieces they like and send one WhatsA
 
 Every push to the main branch redeploys the site.
 
+## Mark items sold from the Google Sheet
+
+When `statusSheet` at the top of `items.js` holds the link to the published "Site status" tab, the site reads availability from the sheet every time it loads. Change the Status cell of an item on the Sell tab to Sold, Reserved or Not Available and the site follows within a few minutes, with nothing to upload. Not Available shows as sold. If the sheet can't be reached, the site uses the `status` values in `items.js`.
+
+To get the link: in the sheet choose File, Share, Publish to web, pick the "Site status" tab and "Comma-separated values (.csv)", publish, and paste the link into `statusSheet`.
+
 ## Update the catalogue
 
 Open `items.js` and edit the item.
