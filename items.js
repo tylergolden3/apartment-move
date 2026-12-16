@@ -458,12 +458,12 @@ window.CATALOGUE = {
       price: 500,
       images: ["images/monitor-dell.jpg"],
       store: { en: "Dell", he: "Dell" },
-      link: null,
-      title: { en: "Dell 27-inch monitor with USB-C", he: "מסך Dell 27 אינץ' עם USB-C" },
-      size: { en: "27 inch, USB-C charging", he: "27 אינץ', טעינת USB-C" },
+      link: { kind: "listing", url: "https://ksp.co.il/web/item/309322" },
+      title: { en: "Dell 24-inch monitor with USB-C", he: "מסך Dell 24 אינץ' עם USB-C" },
+      size: { en: "24 inch, USB-C charging", he: "24 אינץ', טעינת USB-C" },
       desc: {
-        en: "Dell 27-inch monitor with USB-C charging, slim bezels and a height-adjustable stand.",
-        he: "מסך Dell בגודל 27 אינץ' עם טעינת USB-C, מסגרת דקה ומעמד מתכוונן לגובה."
+        en: "Dell 24-inch monitor with USB-C charging, slim bezels and a height-adjustable stand.",
+        he: "מסך Dell בגודל 24 אינץ' עם טעינת USB-C, מסגרת דקה ומעמד מתכוונן לגובה."
       }
     },
     {
