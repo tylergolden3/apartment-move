@@ -396,12 +396,12 @@ window.CATALOGUE = {
       price: 300,
       images: ["images/nespresso-essenza-mini.jpg"],
       store: { en: "Nespresso", he: "נספרסו" },
-      link: { kind: "listing", url: "https://www.nespresso.com/il/he/orders/machines/original/essenza-mini-white-c30" },
-      title: { en: "Nespresso Essenza Mini, white", he: "מכונת קפה Nespresso Essenza Mini, לבן" },
+      link: { kind: "listing", url: "https://www.nespresso.com/il/en/orders/machines/original/essenza-mini-black" },
+      title: { en: "Nespresso Essenza Mini, black", he: "מכונת קפה Nespresso Essenza Mini, שחור" },
       size: { en: "8.4 wide, 33 high, 20.4 cm deep", he: "רוחב 8.4, גובה 33, עומק 20.4 ס\"מ" },
       desc: {
-        en: "Nespresso Essenza Mini (C30) in white, the smallest Nespresso machine, for Original capsules. Makes espresso and lungo, heats up in 25 seconds and switches itself off after 9 minutes. 0.6 litre water tank.",
-        he: "מכונת קפה Nespresso Essenza Mini (C30) בלבן, המכונה הקטנה ביותר של נספרסו, לקפסולות Original. מכינה אספרסו ולונגו, מתחממת ב-25 שניות ונכבית אוטומטית אחרי 9 דקות. מיכל מים של 0.6 ליטר."
+        en: "Nespresso Essenza Mini (C30) in black, the smallest Nespresso machine, for Original capsules. Makes espresso and lungo, heats up in 25 seconds and switches itself off after 9 minutes. 0.6 litre water tank.",
+        he: "מכונת קפה Nespresso Essenza Mini (C30) בשחור, המכונה הקטנה ביותר של נספרסו, לקפסולות Original. מכינה אספרסו ולונגו, מתחממת ב-25 שניות ונכבית אוטומטית אחרי 9 דקות. מיכל מים של 0.6 ליטר."
       }
     },
     {
