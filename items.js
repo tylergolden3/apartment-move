@@ -572,6 +572,21 @@ window.CATALOGUE = {
       }
     },
     {
+      id: "sensibo-sky",
+      category: "appliances",
+      status: "available",
+      price: 200,
+      images: ["images/sensibo-sky.jpg"],
+      store: { en: "Sensibo", he: "Sensibo" },
+      link: null,
+      title: { en: "2 Sensibo Sky smart AC controllers", he: "2 בקרי מזגן חכמים Sensibo Sky" },
+      size: { en: "Set of 2, with cables and plugs", he: "סט של 2, עם כבלים ומטענים" },
+      desc: {
+        en: "Two Sensibo Sky smart AC controllers, one dark grey and one white, each with its USB cable and wall plug. Turns any air conditioner with a remote into a smart one: control it from your phone, set schedules and use voice assistants.",
+        he: "שני בקרי מזגן חכמים Sensibo Sky, אחד אפור כהה ואחד לבן, כל אחד עם כבל USB ומטען לקיר. הופך כל מזגן עם שלט למזגן חכם: שליטה מהטלפון, תזמונים ועוזרות קוליות."
+      }
+    },
+    {
       id: "lamp-meshi",
       category: "lighting",
       status: "available",
@@ -1655,6 +1670,51 @@ window.CATALOGUE = {
       }
     },
     {
+      id: "throw-waffle-cream",
+      category: "decor",
+      status: "available",
+      price: 40,
+      images: ["images/throw-waffle-cream.jpg"],
+      store: { en: "Fox Home", he: "פוקס הום" },
+      link: null,
+      title: { en: "Cream waffle-weave throw blanket", he: "שמיכת טלוויזיה בצבע שמנת באריגת וופל" },
+      size: { en: "Waffle weave, cream", he: "אריגת וופל, שמנת" },
+      desc: {
+        en: "Soft throw blanket in cream with a chunky waffle weave. Good for the couch or the end of the bed. Bought at Fox Home.",
+        he: "שמיכת טלוויזיה רכה בצבע שמנת באריגת וופל עבה. מתאימה לספה או לקצה המיטה. נקנתה בפוקס הום."
+      }
+    },
+    {
+      id: "throw-striped-fringe",
+      category: "decor",
+      status: "available",
+      price: 40,
+      images: ["images/throw-striped-fringe.jpg"],
+      store: { en: "Castro Home", he: "קסטרו הום" },
+      link: null,
+      title: { en: "Striped throw with fringe, charcoal and white", he: "שמיכת טלוויזיה מפוספסת עם פרנזים, אפור כהה ולבן" },
+      size: { en: "Woven, with fringe", he: "ארוגה, עם פרנזים" },
+      desc: {
+        en: "Lightweight woven throw with wide charcoal and off-white stripes and a tasselled fringe at both ends. Bought at Castro Home.",
+        he: "שמיכת טלוויזיה ארוגה וקלילה עם פסים רחבים באפור כהה ולבן שבור ופרנזים בשני הקצוות. נקנתה בקסטרו הום."
+      }
+    },
+    {
+      id: "throw-knit-taupe",
+      category: "decor",
+      status: "available",
+      price: 40,
+      images: ["images/throw-knit-taupe.jpg"],
+      store: { en: "Zara Home", he: "זארה הום" },
+      link: null,
+      title: { en: "Chunky knit throw blanket, taupe", he: "שמיכת טלוויזיה סרוגה עבה, אפור-בז'" },
+      size: { en: "Chunky knit, taupe", he: "סריגה עבה, אפור-בז'" },
+      desc: {
+        en: "Heavy chunky knit throw blanket in taupe, a warm grey-beige. Bought at Zara Home.",
+        he: "שמיכת טלוויזיה סרוגה, עבה וכבדה, בגוון אפור-בז' חם. נקנתה בזארה הום."
+      }
+    },
+    {
       id: "massage-gun",
       category: "sport",
       status: "available",
@@ -1697,6 +1757,21 @@ window.CATALOGUE = {
       desc: {
         en: "Double-wheel ab roller with foam grips for core training.",
         he: "גלגל בטן כפול עם ידיות ספוג לאימוני ליבה."
+      }
+    },
+    {
+      id: "scale-hume",
+      category: "sport",
+      status: "available",
+      price: 250,
+      images: ["images/scale-hume.jpg"],
+      store: { en: "Hume Health", he: "Hume Health" },
+      link: null,
+      title: { en: "Hume Body Pod smart scale", he: "משקל חכם Hume Body Pod" },
+      size: { en: "Works with the Hume Health app", he: "עובד עם אפליקציית Hume Health" },
+      desc: {
+        en: "Hume Body Pod smart body composition scale in black glass. Foot sensors plus a pull-out handle with hand sensors give a full-body reading: weight, body fat, muscle mass and more, tracked in the Hume Health app.",
+        he: "משקל חכם Hume Body Pod למדידת הרכב גוף, מזכוכית שחורה. חיישני רגליים וידית נשלפת עם חיישני ידיים למדידה של כל הגוף: משקל, אחוז שומן, מסת שריר ועוד, עם מעקב באפליקציית Hume Health."
       }
     },
     {
