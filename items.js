@@ -1420,13 +1420,13 @@ window.CATALOGUE = {
       status: "available",
       price: 250,
       images: ["images/art-abstract.jpg"],
-      store: null,
-      link: null,
+      store: { en: "Trausi and Tosh", he: "טראוזי וטוש" },
+      link: { kind: "store", url: "https://trausiandtosh.com/" },
       title: { en: "Large framed abstract print", he: "הדפס אבסטרקטי גדול ממוסגר" },
       size: { en: "Thin black frame", he: "מסגרת שחורה דקה" },
       desc: {
-        en: "Large abstract print with green, blue and sand shapes on a white background, in a thin black frame.",
-        he: "הדפס אבסטרקטי גדול עם צורות בירוק, כחול וחול על רקע לבן, במסגרת שחורה דקה."
+        en: "Large abstract print with green, blue and sand shapes on a white background, in a thin black frame. Bought at Trausi and Tosh.",
+        he: "הדפס אבסטרקטי גדול עם צורות בירוק, כחול וחול על רקע לבן, במסגרת שחורה דקה. נקנה בטראוזי וטוש."
       }
     },
     {
@@ -1435,13 +1435,13 @@ window.CATALOGUE = {
       status: "available",
       price: 200,
       images: ["images/print-beach.jpg"],
-      store: null,
-      link: null,
+      store: { en: "Trausi and Tosh", he: "טראוזי וטוש" },
+      link: { kind: "store", url: "https://trausiandtosh.com/" },
       title: { en: "Framed beach umbrellas print", he: "הדפס ממוסגר של חוף עם שמשיות" },
       size: { en: "Walnut-colour frame, white mat", he: "מסגרת בגוון אגוז, פספרטו לבן" },
       desc: {
-        en: "Aerial photo of a beach dotted with colourful umbrellas. Framed in a walnut-colour wood frame with a white mat.",
-        he: "צילום אווירי של חוף מלא שמשיות צבעוניות. ממוסגר במסגרת עץ בגוון אגוז עם פספרטו לבן."
+        en: "Aerial photo of a beach dotted with colourful umbrellas. Framed in a walnut-colour wood frame with a white mat. Bought at Trausi and Tosh.",
+        he: "צילום אווירי של חוף מלא שמשיות צבעוניות. ממוסגר במסגרת עץ בגוון אגוז עם פספרטו לבן. נקנה בטראוזי וטוש."
       }
     },
     {
