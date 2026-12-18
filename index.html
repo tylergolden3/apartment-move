@@ -971,8 +971,9 @@ body.viewing .bar{z-index:21}
   renderGrid();
   renderBar();
 
-  /* Live availability: when items.js names a published Google Sheet (a CSV with id and status columns),
-     the sheet decides what is available. If it can't be reached, the statuses in items.js stay. */
+  /* Live sheet: when items.js names a published Google Sheet (a CSV whose first row names the columns:
+     id, status, and optionally price, title_en, title_he, desc_en, desc_he), the sheet decides availability,
+     prices and text. An empty cell keeps the value from items.js, and so does a sheet that can't be reached. */
   function normStatus(s) {
     s = String(s || "").trim().toLowerCase();
     if (s === "sold" || s === "not available" || s === "unavailable") return "sold";
@@ -980,13 +981,45 @@ body.viewing .bar{z-index:21}
     if (s === "available") return "available";
     return "";
   }
-  function applyStatuses(csv) {
+  function parseCsv(text) {
+    var rows = [], row = [], cell = "", q = false, i = 0, ch;
+    text = String(text).replace(/^\uFEFF/, "");
+    for (; i < text.length; i++) {
+      ch = text.charAt(i);
+      if (q) {
+        if (ch === '"') { if (text.charAt(i + 1) === '"') { cell += '"'; i++; } else q = false; }
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && text.charAt(i + 1) === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += ch;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function applySheet(csv) {
+    var rows = parseCsv(csv);
+    if (!rows.length) return;
+    var head = rows[0].map(function (h) { return String(h).trim().toLowerCase(); });
+    var col = {};
+    head.forEach(function (h, i) { if (h && col[h] === undefined) col[h] = i; });
+    if (col.id === undefined) { col = { id: 0, status: 1 }; } else rows.shift();
+    function val(r, name) { return col[name] === undefined ? "" : String(r[col[name]] === undefined ? "" : r[col[name]]).trim(); }
     var changed = false;
-    String(csv).split(/\r?\n/).forEach(function (line) {
-      var cells = line.split(",").map(function (c) { return c.replace(/^\s*"?|"?\s*$/g, ""); });
-      var it = byId[cells[0]];
-      var st = normStatus(cells[1]);
-      if (it && st && it.status !== st) { it.status = st; changed = true; }
+    rows.forEach(function (r) {
+      var it = byId[val(r, "id")];
+      if (!it) return;
+      var st = normStatus(val(r, "status"));
+      if (st && it.status !== st) { it.status = st; changed = true; }
+      var rawPrice = val(r, "price").replace(/[^0-9.]/g, "");
+      var price = rawPrice === "" ? NaN : Number(rawPrice);
+      if (isFinite(price) && price > 0 && it.price !== price) { it.price = price; changed = true; }
+      [["title_en", "title", "en"], ["title_he", "title", "he"], ["desc_en", "desc", "en"], ["desc_he", "desc", "he"]].forEach(function (m) {
+        var v = val(r, m[0]);
+        if (v && it[m[1]] && it[m[1]][m[2]] !== v) { it[m[1]][m[2]] = v; changed = true; }
+      });
     });
     if (!changed) return;
     sortItems();
@@ -1002,7 +1035,7 @@ body.viewing .bar{z-index:21}
     var giveUp = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
     window.fetch(data.statusSheet, ctl ? { signal: ctl.signal, cache: "no-store" } : { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.text(); })
-      .then(function (t) { clearTimeout(giveUp); applyStatuses(t); })
+      .then(function (t) { clearTimeout(giveUp); applySheet(t); })
       .catch(function () { clearTimeout(giveUp); });
   }
 })();
