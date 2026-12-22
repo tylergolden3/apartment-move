@@ -94,6 +94,7 @@ button{font-family:inherit}
 .card.pre{opacity:0;transform:translateY(22px)}
 .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -28px rgb(var(--lift) / .75)}
 .card.on{border-color:var(--accent);box-shadow:0 0 0 3px rgb(var(--lift) / .16),0 26px 40px -30px rgb(var(--lift) / .7)}
+.card.hl{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
 .tile{position:relative;aspect-ratio:1/1;background:var(--tile);border-bottom:1px solid var(--line);overflow:hidden}
 .tile.loading::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(var(--lift) / .08) 50%,transparent 70%) 0 0/250% 100%;animation:shimmer 1.4s linear infinite}
 @keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
@@ -1029,7 +1030,45 @@ body.viewing .bar{z-index:21}
     renderFilters();
     renderGrid();
     renderBar();
+    focusItem();
   }
+
+  /* A link that ends in #item-<id> (the "items available" page uses these) goes straight to that piece. */
+  var hlTimer = 0;
+  function focusItem() {
+    var m = /^#item-(.+)$/.exec(window.location.hash || "");
+    if (!m) return;
+    var id;
+    try { id = decodeURIComponent(m[1]); } catch (e) { return; }
+    var it = byId[id];
+    if (!it) return;
+    if (vopen) closeViewer(false);
+    if (!matches(it, activeCat, activeAvail)) {
+      activeCat = "all";
+      if (!matches(it, "all", activeAvail)) activeAvail = "all";
+      renderFilters();
+      renderGrid();
+    }
+    var card = null;
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-card]"), function (c) {
+      if (c.getAttribute("data-card") === id) card = c;
+    });
+    if (!card) return;
+    card.classList.remove("pre");
+    card.style.transitionDelay = "";
+    if (view === "carousel") grid.scrollLeft = Math.max(0, card.offsetLeft - grid.offsetLeft - 16);
+    var root = document.documentElement, was = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, Math.max(0, window.pageYOffset + card.getBoundingClientRect().top - 96));
+    root.style.scrollBehavior = was;
+    Array.prototype.forEach.call(grid.querySelectorAll(".card.hl"), function (c) { c.classList.remove("hl"); });
+    card.classList.add("hl");
+    clearTimeout(hlTimer);
+    hlTimer = setTimeout(function () { card.classList.remove("hl"); }, 3200);
+  }
+  window.addEventListener("hashchange", focusItem);
+  focusItem();
+
   if (data.statusSheet && window.fetch) {
     var ctl = window.AbortController ? new AbortController() : null;
     var giveUp = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
