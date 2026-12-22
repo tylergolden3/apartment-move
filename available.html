@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Items available</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Frank+Ruhl+Libre:wght@400;700&family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1e232b; --head:#3d4754; --muted:#667183; --line:#d6dbe2; --accent:#4a5f7d; --shot:#e9ecf1;
+  --display:"Cormorant Garamond","Frank Ruhl Libre",Georgia,"Times New Roman",serif;
+  --ui:Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#15181d; --card:#1c2128; --ink:#e9ecf1; --head:#c9d1dc; --muted:#9aa4b4; --line:#2b313b; --accent:#8fa3bd; --shot:#11141a; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:32px 16px 56px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+h1{font-family:var(--display);font-weight:600;font-size:40px;line-height:1.1;color:var(--head);margin:0;text-wrap:balance}
+.he-h{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.1;color:var(--head);margin:0}
+.sub{margin:12px 0 0;color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:16px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+li{display:flex;align-items:center;gap:14px;padding:10px 14px;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+.ph{flex:none;width:64px;height:64px;border-radius:8px;border:0;padding:0;background:var(--shot);overflow:hidden;cursor:zoom-in;display:block}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.none{cursor:default}
+.nm{flex:1;min-width:0}
+.en{display:block;font-weight:500;overflow-wrap:anywhere}
+.he{display:block;color:var(--muted);font-size:14px;overflow-wrap:anywhere;text-align:left}
+.pr{flex:none;font-weight:600;font-size:18px;color:var(--head);font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{padding:24px 14px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,12,16,.92);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;border:0;width:100%}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%}
+@media (max-width:480px){ .wrap{padding-top:24px} h1{font-size:32px} .he-h{font-size:26px} .ph{width:56px;height:56px} .pr{font-size:17px} li{gap:12px;padding:10px 12px} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <h1>Items available</h1>
+    <p class="he-h" lang="he" dir="rtl">פריטים זמינים</p>
+  </div>
+  <p class="sub" id="sub"></p>
+  <ul id="list"></ul>
+</main>
+<button class="lb" id="lb" type="button" aria-label="Close the large photo"><img id="lb-img" alt=""></button>
+<script>
+(function(){
+  var SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRFz9wOPT9-KMXoAlkM-xjfEQzjaji2pmiw25tcOF1jV4xBorEca9_ZHwPjhNYN4wXdB0gGIq1QkDPS/pub?gid=771001&single=true&output=csv";
+  var ITEMS = [{"id":"rug-madrid","en":"Madrid rug, grey and dark blue","he":"שטיח מדריד, אפור וכחול כהה","img":"images/rug-madrid.jpg","price":500,"ok":false},{"id":"coffee-table-bonny","en":"BONNY low coffee table, mustard","he":"שולחן קפה נמוך BONNY, חרדל","img":"images/coffee-table-bonny.jpg","price":150,"ok":true},{"id":"table-mariedamm","en":"MARIEDAMM round dining table","he":"שולחן אוכל עגול MARIEDAMM","img":"images/table-mariedamm.jpg","price":400,"ok":true},{"id":"garden-set-tarno","en":"TÄRNÖ balcony table and 2 chairs","he":"שולחן ושני כיסאות למרפסת TÄRNÖ","img":"images/garden-set-tarno.jpg","price":150,"ok":false},{"id":"chairs-modo","en":"4 Modo dining chairs, matte black","he":"4 כיסאות אוכל Modo, שחור מט","img":"images/chairs-modo.jpg","price":1200,"ok":true},{"id":"lamp-meshi","en":"Meshi floor lamp","he":"מנורת עמידה משי","img":"images/lamp-meshi.jpg","price":150,"ok":false},{"id":"couch","en":"L-shaped couch, grey","he":"ספה פינתית, אפור","img":"images/couch.jpg","price":1500,"ok":false},{"id":"tv-stand-park","en":"Park TV stand","he":"מזנון טלוויזיה פארק","img":"images/tv-stand-park.jpg","price":750,"ok":true},{"id":"bookshelf-fluo","en":"Fluo standing bookshelf","he":"ספרייה עומדת פלואו","img":"images/bookshelf-fluo.jpg","price":1500,"ok":false},{"id":"kitchen-island-vadholma","en":"VADHOLMA kitchen island","he":"אי למטבח VADHOLMA","img":"images/kitchen-island-vadholma.jpg","price":1000,"ok":false},{"id":"armchair-united-seats","en":"Upholstered armchair, grey-green","he":"כורסה מרופדת, אפור-ירוק","img":"images/armchair-united-seats.jpg","price":350,"ok":true},{"id":"dishwasher-luxor","en":"Luxor countertop dishwasher","he":"מדיח כלים שולחני Luxor","img":"images/dishwasher-luxor.jpg","price":350,"ok":false},{"id":"toaster-oven-sauter","en":"Sauter digital toaster oven","he":"טוסטר אובן דיגיטלי Sauter","img":"images/toaster-oven-sauter.jpg","price":200,"ok":true},{"id":"tv-samsung","en":"Samsung 43-inch TV","he":"טלוויזיה Samsung 43 אינץ'","img":"images/tv-samsung.jpg","price":350,"ok":false},{"id":"shelf-bamboo","en":"Bamboo shelf unit","he":"כוננית במבוק","img":"images/shelf-bamboo.jpg","price":50,"ok":true},{"id":"lamp-fado","en":"FADO glass globe table lamp","he":"מנורת שולחן כדור זכוכית FADO","img":"images/lamp-fado.jpg","price":50,"ok":false},{"id":"tray-table-gladom","en":"GLADOM tray side table, black","he":"שולחן צד עם מגש GLADOM, שחור","img":"images/tray-table-gladom.jpg","price":25,"ok":true},{"id":"nespresso-essenza-mini","en":"Nespresso Essenza Mini, black","he":"מכונת קפה Nespresso Essenza Mini, שחור","img":"images/nespresso-essenza-mini.jpg","price":300,"ok":false},{"id":"grill-ninja-eg203","en":"Ninja Foodi electric grill","he":"גריל חשמלי Ninja Foodi","img":"images/grill-ninja-eg203.jpg","price":300,"ok":false},{"id":"blender-nutri-ninja","en":"Nutri Ninja Auto-iQ blender","he":"בלנדר Nutri Ninja Auto-iQ","img":"images/blender-nutri-ninja.jpg","price":200,"ok":true},{"id":"bed-frame-organic","en":"Pine bed frame, 160 x 190","he":"בסיס מיטה מעץ אורן, 160x190","img":"images/bed-frame-organic.jpg","price":500,"ok":false},{"id":"mattress-cool-master","en":"The Cool Master mattress, 160 x 190","he":"מזרן THE COOL MASTER, 160x190","img":"images/mattress-cool-master.jpg","price":3500,"ok":true},{"id":"sofa-buddy","en":"Buddy sofa bed, grey","he":"ספת אירוח BUDDY, אפור","img":"images/sofa-buddy.jpg","price":1500,"ok":false},{"id":"trolley-cube","en":"Chrome and black cube trolley","he":"עגלת קובייה בכרום ושחור","img":"images/trolley-cube.jpg","price":350,"ok":true},{"id":"pedestal-green","en":"Green tiled pedestal table","he":"שולחן עמוד בחיפוי אריחים ירוקים","img":"images/pedestal-green.jpg","price":250,"ok":false},{"id":"corner-shelf","en":"Black corner shelf stand","he":"מעמד מדפים פינתי שחור","img":"images/corner-shelf.jpg","price":20,"ok":true},{"id":"bar-stools","en":"2 bar stools, matte black","he":"2 כיסאות בר, שחור מט","img":"images/bar-stools.jpg","price":400,"ok":false},{"id":"nightstands","en":"2 nightstands, oak and white","he":"2 שידות לילה, אלון ולבן","img":"images/nightstands.jpg","price":200,"ok":false},{"id":"office-chair","en":"Mesh office chair, black","he":"כיסא משרדי עם גב רשת, שחור","img":"images/office-chair.jpg","price":200,"ok":false},{"id":"drawers-white","en":"White 3-drawer unit","he":"יחידת 3 מגירות לבנה","img":"images/drawers-white.jpg","price":150,"ok":true},{"id":"fridge-electra","en":"Electra fridge with top freezer, black glass","he":"מקרר Electra עם מקפיא עליון, זכוכית שחורה","img":"images/fridge-electra.jpg","price":1200,"ok":true},{"id":"monitor-dell","en":"Dell 24-inch monitor with USB-C","he":"מסך Dell 24 אינץ' עם USB-C","img":"images/monitor-dell.jpg","price":350,"ok":true},{"id":"hob-normande","en":"Normande double countertop hob","he":"כיריים שולחניות כפולות Normande","img":"images/hob-normande.jpg","price":150,"ok":false},{"id":"vacuum-xiaomi","en":"Xiaomi cordless stick vacuum","he":"שואב אבק אלחוטי Xiaomi","img":"images/vacuum-xiaomi.jpg","price":150,"ok":true},{"id":"heater-westin","en":"Westin tower heater","he":"מפזר חום עמוד Westin","img":"images/heater-westin.jpg","price":100,"ok":true},{"id":"sodastream","en":"SodaStream sparkling water maker, black","he":"מכשיר סודה SodaStream, שחור","img":"images/sodastream.jpg","price":100,"ok":true},{"id":"microwave-electra","en":"Electra microwave","he":"מיקרוגל Electra","img":"images/microwave-electra.jpg","price":100,"ok":false},{"id":"kettle-kitchenchef","en":"KitchenChef glass kettle, 1.8 L","he":"קומקום זכוכית KitchenChef, 1.8 ליטר","img":"images/kettle-kitchenchef.jpg","price":50,"ok":true},{"id":"steam-iron","en":"Russell Hobbs steam iron","he":"מגהץ אדים Russell Hobbs","img":"images/steam-iron.jpg","price":50,"ok":false},{"id":"bedside-lamps","en":"2 bedside lamps, black and brass","he":"2 מנורות לילה, שחור ופליז","img":"images/bedside-lamps.jpg","price":200,"ok":false},{"id":"floor-lamp-dome","en":"Brass floor lamp with black dome shade","he":"מנורת עמידה בגוון פליז עם אהיל כיפה שחור","img":"images/floor-lamp-dome.jpg","price":150,"ok":false},{"id":"lamp-mushroom","en":"Brass table lamp with black dome shade","he":"מנורת שולחן בגוון פליז עם אהיל כיפה שחור","img":"images/lamp-mushroom.jpg","price":100,"ok":false},{"id":"outdoor-sofa-set","en":"Outdoor corner sofa with 2 tables","he":"ספה פינתית למרפסת עם 2 שולחנות","img":"images/outdoor-sofa-set.jpg","price":500,"ok":false},{"id":"patio-umbrella","en":"Patio umbrella with base","he":"שמשייה למרפסת עם בסיס","img":"images/patio-umbrella.jpg","price":50,"ok":true},{"id":"bath-cabinet","en":"Tall bathroom cabinet with mirror door","he":"ארון אמבטיה גבוה עם דלת מראה","img":"images/bath-cabinet.jpg","price":150,"ok":false},{"id":"laundry-basket","en":"BRANÄS rattan laundry basket with lid","he":"סל כביסה מראטן עם מכסה BRANÄS","img":"images/laundry-basket.jpg","price":50,"ok":false},{"id":"drying-rack","en":"Folding drying rack, white","he":"מתקן ייבוש כביסה מתקפל, לבן","img":"images/drying-rack.jpg","price":20,"ok":true},{"id":"pots-soltam","en":"2 Soltam pots with glass lids","he":"2 סירי Soltam עם מכסי זכוכית","img":"images/pots-soltam.jpg","price":150,"ok":false},{"id":"dinner-set","en":"Dinnerware set for 4, 12 pieces","he":"סט כלי אוכל ל-4 סועדים, 12 חלקים","img":"images/dinner-set.jpg","price":150,"ok":false},{"id":"cutlery","en":"Stainless steel cutlery set","he":"סט סכו\"ם מנירוסטה","img":"images/cutlery.jpg","price":100,"ok":true},{"id":"knives-soltam","en":"3 Soltam kitchen knives","he":"3 סכיני מטבח Soltam","img":"images/knives-soltam.jpg","price":100,"ok":false},{"id":"pans-soltam","en":"2 Soltam non-stick frying pans","he":"2 מחבתות נון-סטיק Soltam","img":"images/pans-soltam.jpg","price":100,"ok":false},{"id":"utensils-soltam","en":"4 Soltam stainless steel utensils","he":"4 כלי בישול והגשה מנירוסטה Soltam","img":"images/utensils-soltam.jpg","price":60,"ok":false},{"id":"wine-glasses","en":"6 wine glasses","he":"6 כוסות יין","img":"images/wine-glasses.jpg","price":50,"ok":false},{"id":"glass-mugs","en":"6 glass mugs","he":"6 ספלי זכוכית","img":"images/glass-mugs.jpg","price":50,"ok":false},{"id":"cups-white","en":"2 ceramic cups, white","he":"2 כוסות קרמיקה, לבן","img":"images/cups-white.jpg","price":50,"ok":false},{"id":"cups-mint","en":"2 ceramic cups, mint","he":"2 כוסות קרמיקה, מנטה","img":"images/cups-mint.jpg","price":50,"ok":false},{"id":"glasses-whisky","en":"2 whisky glasses","he":"2 כוסות ויסקי","img":"images/glasses-whisky.jpg","price":50,"ok":true},{"id":"kitchen-tools","en":"Kitchen tools bundle, 9 pieces","he":"חבילת כלי מטבח, 9 חלקים","img":"images/kitchen-tools.jpg","price":50,"ok":true},{"id":"baking-dishes","en":"2 white ceramic baking dishes","he":"2 תבניות אפייה מקרמיקה לבנה","img":"images/baking-dishes.jpg","price":50,"ok":false},{"id":"bowls-small","en":"4 small ceramic bowls","he":"4 קערות קרמיקה קטנות","img":"images/bowls-small.jpg","price":50,"ok":false},{"id":"boards-soltam","en":"2 Soltam bamboo cutting boards","he":"2 קרשי חיתוך מבמבוק Soltam","img":"images/boards-soltam.jpg","price":40,"ok":false},{"id":"glass-tumblers","en":"6 glass tumblers","he":"6 כוסות זכוכית","img":"images/glass-tumblers.jpg","price":40,"ok":false},{"id":"colander","en":"Cream enamel colander","he":"מסננת אמייל בצבע שמנת","img":"images/colander.jpg","price":25,"ok":true},{"id":"pan-granite","en":"Granite-coated frying pan","he":"מחבת בציפוי גרניט","img":"images/pan-granite.jpg","price":25,"ok":true},{"id":"bowls-nesting","en":"5 nesting mixing bowls with lids","he":"5 קערות ערבוב עם מכסים","img":"images/bowls-nesting.jpg","price":25,"ok":true},{"id":"bowl-green","en":"Green ceramic serving bowl","he":"קערת הגשה מקרמיקה ירוקה","img":"images/bowl-green.jpg","price":25,"ok":false},{"id":"bowl-white-oval","en":"White oval serving bowl","he":"קערת הגשה אובלית לבנה","img":"images/bowl-white-oval.jpg","price":25,"ok":false},{"id":"platter-oval","en":"Oval ceramic serving platter","he":"מגש הגשה אובלי מקרמיקה","img":"images/platter-oval.jpg","price":25,"ok":false},{"id":"bowl-steel-deep","en":"Deep stainless steel mixing bowl","he":"קערת ערבוב עמוקה מנירוסטה","img":"images/bowl-steel-deep.jpg","price":20,"ok":false},{"id":"bowl-steel-wide","en":"Wide stainless steel bowl","he":"קערת נירוסטה רחבה","img":"images/bowl-steel-wide.jpg","price":20,"ok":false},{"id":"art-abstract","en":"Large framed abstract print","he":"הדפס אבסטרקטי גדול ממוסגר","img":"images/art-abstract.jpg","price":200,"ok":true},{"id":"rug-striped","en":"Striped flat-woven rug, black and white","he":"שטיח ארוג עם פסים, שחור ולבן","img":"images/rug-striped.jpg","price":200,"ok":true},{"id":"rug-small","en":"Small Berber-style rug, cream and grey","he":"שטיח קטן בסגנון ברברי, שמנת ואפור","img":"images/rug-small.jpg","price":100,"ok":true},{"id":"prints-bedroom","en":"Set of 3 framed abstract prints","he":"סט 3 הדפסים אבסטרקטיים ממוסגרים","img":"images/prints-bedroom.jpg","price":100,"ok":true},{"id":"cushions-grey","en":"2 grey striped cushions with fringe","he":"2 כריות נוי אפורות עם פסים ופרנזים","img":"images/cushions-grey.jpg","price":50,"ok":true},{"id":"cushions-striped","en":"2 striped cushions, cream, mustard and grey","he":"2 כריות נוי עם פסים, שמנת, חרדל ואפור","img":"images/cushions-striped.jpg","price":50,"ok":true},{"id":"vase-white","en":"White sculptural vase","he":"אגרטל פיסולי לבן","img":"images/vase-white.jpg","price":25,"ok":false},{"id":"vase-green-twist","en":"Green twisted vase","he":"אגרטל ירוק מסולסל","img":"images/vase-green-twist.jpg","price":25,"ok":false},{"id":"vase-red","en":"Small red glazed vase","he":"אגרטל קטן בזיגוג אדום","img":"images/vase-red.jpg","price":25,"ok":false},{"id":"vase-smoked-glass","en":"Smoked glass vase","he":"אגרטל זכוכית מעושנת","img":"images/vase-smoked-glass.jpg","price":25,"ok":false},{"id":"vase-black","en":"Black sculptural vase","he":"אגרטל פיסולי שחור","img":"images/vase-black.jpg","price":25,"ok":false},{"id":"tray-round-hammered","en":"Round hammered metal tray","he":"מגש עגול ממתכת מרוקעת","img":"images/tray-round-hammered.jpg","price":100,"ok":false},{"id":"jar-nespresso","en":"Nespresso LUME capsule dispenser","he":"מתקן קפסולות LUME של נספרסו","img":"images/jar-nespresso.jpg","price":50,"ok":false},{"id":"tray-steel-small","en":"Small brushed metal tray","he":"מגש קטן ממתכת מוברשת","img":"images/tray-steel-small.jpg","price":50,"ok":true},{"id":"cocktail-shaker","en":"Cocktail shaker with jigger","he":"שייקר לקוקטיילים עם מדיד","img":"images/cocktail-shaker.jpg","price":40,"ok":true},{"id":"moka-pot","en":"Aluminium moka pot","he":"מקינטה מאלומיניום","img":"images/moka-pot.jpg","price":30,"ok":true},{"id":"glasses-ribbed","en":"2 low ribbed glasses","he":"2 כוסות זכוכית נמוכות מצולעות","img":"images/glasses-ribbed.jpg","price":30,"ok":false},{"id":"plate-blue","en":"Blue glazed serving plate","he":"צלחת הגשה בזיגוג כחול","img":"images/plate-blue.jpg","price":25,"ok":false},{"id":"plate-white","en":"White glazed serving plate","he":"צלחת הגשה בזיגוג לבן","img":"images/plate-white.jpg","price":25,"ok":false},{"id":"baking-dish-blue","en":"Blue ceramic baking dish","he":"תבנית קרמיקה כחולה לתנור","img":"images/baking-dish-blue.jpg","price":25,"ok":false},{"id":"dish-glass-oven","en":"Glass oven dish","he":"תבנית זכוכית לתנור","img":"images/dish-glass-oven.jpg","price":25,"ok":false},{"id":"french-press","en":"Glass French press","he":"פרנץ' פרס מזכוכית","img":"images/french-press.jpg","price":20,"ok":false},{"id":"jar-square-bamboo","en":"Square glass jar with bamboo lid","he":"צנצנת זכוכית מרובעת עם מכסה במבוק","img":"images/jar-square-bamboo.jpg","price":15,"ok":true},{"id":"jar-round-bamboo","en":"Round glass jar with bamboo lid","he":"צנצנת זכוכית עגולה עם מכסה במבוק","img":"images/jar-round-bamboo.jpg","price":15,"ok":true},{"id":"container-glass","en":"Glass food container with lid","he":"קופסת אחסון מזכוכית עם מכסה","img":"images/container-glass.jpg","price":15,"ok":true},{"id":"carafe-glass","en":"Glass carafe","he":"קנקן זכוכית","img":"images/carafe-glass.jpg","price":15,"ok":true},{"id":"bowl-glass","en":"Large glass bowl","he":"קערת זכוכית גדולה","img":"images/bowl-glass.jpg","price":15,"ok":true},{"id":"container-plastic","en":"Plastic food container with lid","he":"קופסת אחסון מפלסטיק עם מכסה","img":"images/container-plastic.jpg","price":5,"ok":true},{"id":"vase-brown-ribbed","en":"Brown ribbed ceramic vase","he":"אגרטל קרמיקה חום מצולע","img":"images/vase-brown-ribbed.jpg","price":30,"ok":true},{"id":"vase-glass-clear","en":"Clear glass vase","he":"אגרטל זכוכית שקוף","img":"images/vase-glass-clear.jpg","price":20,"ok":true},{"id":"pots-speckled","en":"2 small ceramic plant pots, speckled white","he":"2 עציצי קרמיקה קטנים, לבן מנוקד","img":"images/pots-speckled.jpg","price":20,"ok":true},{"id":"toilet-roll-stand","en":"Freestanding toilet roll holder, chrome","he":"מעמד עומד לנייר טואלט, כרום","img":"images/toilet-roll-stand.jpg","price":20,"ok":true},{"id":"coasters-marble","en":"4 marble coasters with holder","he":"4 תחתיות שיש עם מעמד","img":"images/coasters-marble.jpg","price":50,"ok":false},{"id":"bottles-glass","en":"3 glass bottle vases","he":"3 אגרטלי בקבוק מזכוכית","img":"images/bottles-glass.jpg","price":20,"ok":false},{"id":"massage-gun","en":"Massage gun with 4 heads","he":"אקדח עיסוי עם 4 ראשים","img":"images/massage-gun.jpg","price":100,"ok":false},{"id":"resistance-band","en":"Resistance band with handles","he":"גומיית התנגדות עם ידיות","img":"images/resistance-band.jpg","price":20,"ok":false},{"id":"ab-wheel","en":"Ab wheel roller","he":"גלגל בטן","img":"images/ab-wheel.jpg","price":20,"ok":false},{"id":"emergency-kit","en":"Home emergency kit","he":"ערכת חירום לבית","img":"images/emergency-kit.jpg","price":150,"ok":true},{"id":"power-strips","en":"Power strips and adapters bundle","he":"חבילת מפצלים ומאריכים","img":"images/power-strips.jpg","price":30,"ok":true},{"id":"tool-kit","en":"Compact tool kit in a case","he":"ערכת כלים קומפקטית בקופסה","img":"images/tool-kit.jpg","price":25,"ok":true},{"id":"screws-box","en":"Box of assorted screws and wall plugs","he":"קופסת ברגים ודיבלים מעורבים","img":"images/screws-box.jpg","price":10,"ok":false},{"id":"hangers-wood","en":"Wooden clothes hangers","he":"קולבי עץ","img":"images/hangers-wood.jpg","price":1,"ok":true,"unit":"each"},{"id":"sensibo-sky","en":"2 Sensibo Sky smart AC controllers","he":"2 בקרי מזגן חכמים Sensibo Sky","img":"images/sensibo-sky.jpg","price":150,"ok":true},{"id":"throw-waffle-cream","en":"Cream waffle-weave throw blanket","he":"שמיכת טלוויזיה בצבע שמנת באריגת וופל","img":"images/throw-waffle-cream.jpg","price":40,"ok":true},{"id":"throw-striped-fringe","en":"Striped throw with fringe, charcoal and white","he":"שמיכת טלוויזיה מפוספסת עם פרנזים, אפור כהה ולבן","img":"images/throw-striped-fringe.jpg","price":40,"ok":false},{"id":"throw-knit-taupe","en":"Chunky knit throw blanket, taupe","he":"שמיכת טלוויזיה סרוגה עבה, אפור-בז'","img":"images/throw-knit-taupe.jpg","price":40,"ok":true},{"id":"scale-hume","en":"Hume Body Pod smart scale","he":"משקל חכם Hume Body Pod","img":"images/scale-hume.jpg","price":150,"ok":true}];
+  var byId = {}; ITEMS.forEach(function(it){ byId[it.id] = it; });
+  var list = document.getElementById('list'), sub = document.getElementById('sub');
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+  function shekel(n){ return '₪' + Number(n).toLocaleString('en-US'); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function render(){
+    while (list.firstChild) list.removeChild(list.firstChild);
+    var n = 0;
+    ITEMS.forEach(function(it){
+      if (!it.ok) return;
+      n++;
+      var li = el('li');
+      var ph;
+      if (it.img){
+        ph = el('button', 'ph'); ph.type = 'button'; ph.setAttribute('aria-label', 'Open the photo of ' + it.en);
+        var im = el('img'); im.src = it.img; im.alt = ''; im.loading = 'lazy';
+        im.onerror = function(){ ph.className = 'ph none'; ph.disabled = true; if (im.parentNode) ph.removeChild(im); };
+        ph.appendChild(im);
+        ph.addEventListener('click', function(){ lbImg.src = it.img; lbImg.alt = it.en; lb.classList.add('on'); lb.focus(); });
+      } else { ph = el('span', 'ph none'); }
+      li.appendChild(ph);
+      var nm = el('div', 'nm');
+      nm.appendChild(el('span', 'en', it.en));
+      if (it.he){ var he = el('span', 'he', it.he); he.lang = 'he'; he.dir = 'rtl'; nm.appendChild(he); }
+      li.appendChild(nm);
+      li.appendChild(el('span', 'pr', shekel(it.price) + (it.unit ? ' ' + it.unit : '')));
+      list.appendChild(li);
+    });
+    if (!n) list.appendChild(el('li', 'empty', 'Nothing is available right now.'));
+    sub.textContent = n + (n === 1 ? ' item' : ' items') + ' · prices in shekels (₪)';
+  }
+  lb.addEventListener('click', function(){ lb.classList.remove('on'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('on'); });
+
+  function parseCsv(text){
+    var rows = [], row = [], cell = '', q = false, i = 0, ch;
+    text = String(text).replace(/^\uFEFF/, '');
+    for (; i < text.length; i++){
+      ch = text.charAt(i);
+      if (q){ if (ch === '"'){ if (text.charAt(i + 1) === '"'){ cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ','){ row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r'){ if (ch === '\r' && text.charAt(i + 1) === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+    if (cell !== '' || row.length){ row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function applySheet(csv){
+    var rows = parseCsv(csv); if (!rows.length) return;
+    var head = rows[0].map(function(h){ return String(h).trim().toLowerCase(); }), col = {};
+    head.forEach(function(h, i){ if (h && col[h] === undefined) col[h] = i; });
+    if (col.id === undefined || col.status === undefined) return;
+    rows.shift();
+    function val(r, name){ return col[name] === undefined ? '' : String(r[col[name]] === undefined ? '' : r[col[name]]).trim(); }
+    rows.forEach(function(r){
+      var it = byId[val(r, 'id')]; if (!it) return;
+      var st = val(r, 'status').toLowerCase();
+      if (st) it.ok = st === 'available';
+      var raw = val(r, 'price').replace(/[^0-9.]/g, ''), price = raw === '' ? NaN : Number(raw);
+      if (isFinite(price) && price > 0) it.price = price;
+      var en = val(r, 'title_en'), he = val(r, 'title_he');
+      if (en) it.en = en; if (he) it.he = he;
+    });
+    render();
+  }
+  render();
+  if (SHEET && window.fetch){
+    var ctl = window.AbortController ? new AbortController() : null;
+    var giveUp = setTimeout(function(){ if (ctl) ctl.abort(); }, 8000);
+    window.fetch(SHEET, ctl ? {signal: ctl.signal, cache: 'no-store'} : {cache: 'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error('status ' + r.status); return r.text(); })
+      .then(function(t){ clearTimeout(giveUp); applySheet(t); })
+      .catch(function(){ clearTimeout(giveUp); });
+  }
+})();
+</script>
+</body>
+</html>
